@@ -168,7 +168,7 @@ function task(r) {
     content += mismatch
       ? `<p>The signed award confirms ${money(c.approved)}. The register differs by ${money(Math.abs(c.entry - c.approved))}.</p>
       ${c.approved === c.amount ? act('correct', 'Correct to ' + money(c.approved)) : 'The invoice also differs. Refer it to finance.'}${r.held ? '<p>On hold for finance review.</p>' : act('hold', 'Ask finance to check')}`
-      : `<p>${r.corrected ? 'Amount corrected. ' : ''}Record the transfer once finance confirms it. This exercise sends no money.</p>${act('payment', 'Record ' + money(c.amount) + ' as paid')}`;
+      : `<p>${r.corrected ? 'Amount corrected. ' : ''}Record the transfer once finance confirms it. This only updates the register.</p>${act('payment', 'Record ' + money(c.amount) + ' as paid')}`;
   } else if (r.issue === 'document') {
     const message = incoming.find((m) => m.id === r.id);
     content = message
@@ -239,8 +239,8 @@ function renderInbox() {
     ? messages.length + (messages.length === 1 ? ' document needs' : ' documents need') + ' checking'
     : 'No documents waiting';
   $('inboxHint').textContent = messages.length
-    ? 'We matched each attachment to a student folder. Check the details and file it.'
-    : 'All incoming documents for this selection have been filed.';
+    ? 'Check each attachment against the student’s name and number before filing it.'
+    : 'There’s nothing left to file here.';
   $('inboxOpen').hidden = !messages.length;
 }
 $('inboxOpen').onclick = () => profile(pendingMail()[0].id);
@@ -389,14 +389,14 @@ $('next').onclick = () => {
 $('log').onclick = () =>
   open(
     'This tab',
-    'Demo activity',
+    'Changes in this tab',
     activity(historyLog) || '<p>No changes yet. Open UM-014 to try a correction.</p>',
   );
 $('reset').onclick = () =>
   open(
     'Practice session',
     'Reset all changes?',
-    '<p>This restores the original 52 records and clears your demo activity.</p><button class="primary" data-reset>Reset all changes</button>',
+    '<p>This restores the original 52 records and clears your changes.</p><button class="primary" data-reset>Reset all changes</button>',
   );
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button');
@@ -442,7 +442,7 @@ document.addEventListener('click', (e) => {
       const next =
         scope().find((r) => r.id === pendingMail()[0]?.id) || scope().find((r) => r.status !== 'clear');
       open(
-        'Saved in this demo',
+        'Saved in this tab',
         updated.name,
         `<p>${actions[d.act]}. This file is up to date.</p>${next ? button('Next file · ' + next.name, `class="primary" data-id="${next.id}"`) : ''} <button data-finish>Done</button>`,
       );

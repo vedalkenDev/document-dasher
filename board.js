@@ -113,9 +113,9 @@ function renderBoard() {
   const row = (r) =>
     `<tr><th scope="row">${r.item}</th><td>${money(r.limit)}</td><td>${money(r.spent)}</td><td>${money(r.forecast)}</td><td>${variance(r.forecast - r.limit)}</td></tr>`;
   $('boardContent').innerHTML = `
-    <div class="decision"><h2>Decision requested</h2>
-    <p>Ask management for a revised travel plan before approving more visits. Travel is forecast to exceed its budget by R4 500. Savings on systems bring the overall operating shortfall to <b>${money(f.forecast - f.limit)}</b>.</p>
-    <p>The ${money(bursaryLimit - f.signed)} available for new awards is reserved for bursaries. Any change of purpose requires a separate review of donor terms and trustee approval in this example.</p></div>
+    <div class="decision"><h2>Travel costs</h2>
+    <p>Ask management to revise the travel plan before approving more visits. We expect travel to cost R4 500 more than planned. After a R1 000 saving on systems, the shortfall is <b>${money(f.forecast - f.limit)}</b>.</p>
+    <p>The ${money(bursaryLimit - f.signed)} available for new awards is reserved for bursaries. Before using those funds for anything else, check the donor’s terms and get the trustees’ approval.</p></div>
     <div class="boardGrid"><div class="panel"><h2>Bursary commitments</h2>
     ${facts([
       ['Annual allocation', money(bursaryLimit)],

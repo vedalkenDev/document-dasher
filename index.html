@@ -28,32 +28,31 @@
         data-start="0"
         data-duration="8"
         data-track-index="0"
-        aria-label="Welcome"
+        aria-label="Bursaries"
       >
         <article>
           <div class="hero">
             <div>
               <div class="label">Iqraa Trust case study · Durban</div>
-              <h1>Who needs a follow-up?</h1>
+              <h1>Keeping bursary records up to date</h1>
               <p>
-                Keep using Outlook, Excel and Word. See which files need checking before the next payment
-                run. All 52 student records are fictional.
+                Busisiwe’s results arrived in Outlook this morning. She’s still on the list of students
+                to call.
               </p>
               <div class="actions">
-                <button class="primary" data-go="1">Start the tour</button
+                <button class="primary" data-go="1">View the register</button
                 ><a class="launch" href="dashboard.html">Open dashboard</a>
               </div>
             </div>
             <div class="file">
-              <div class="tab">UM-014</div>
+              <div class="tab">CH-007</div>
               <div class="sheet">
-                <div class="row"><span>Tuition review</span><span>10 March 2026</span></div>
-                <h3>Lwazi Gumede</h3>
-                <p>Umlazi</p>
-                <div class="entry">Bursary register <b class="wrong">R8 500</b></div>
-                <div class="entry">Signed award <b>R5 800</b></div>
-                <div class="entry">College invoice <b>R5 800</b></div>
-                <div class="note">Check the R2 700 difference before paying.</div>
+                <div class="row"><span>Outlook inbox</span><span>15 March 2026</span></div>
+                <h3>Busisiwe Sithole</h3>
+                <p>Chatsworth</p>
+                <div class="entry">Results statement <b>Received</b></div>
+                <div class="entry">Excel register <b class="wrong">Missing</b></div>
+                <div class="note">Check the attachment before calling her.</div>
               </div>
             </div>
           </div>
@@ -69,18 +68,18 @@
       >
         <article>
           <div class="label">15 March 2026</div>
-          <h2>Who needs attention?</h2>
+          <h2>Which files need attention?</h2>
           <div class="launchrow">
             <div id="areas" class="tabs"></div>
             <a class="launch" id="explore" href="dashboard.html">Open dashboard</a>
           </div>
           <div id="stats" class="stats" aria-live="polite"></div>
           <div class="paper">
-            <div class="row"><strong id="queue"></strong><small>Next action</small></div>
+            <div class="row"><strong id="queue"></strong><small>Reason</small></div>
             <div id="cases"></div>
           </div>
           <p class="hint">
-            Choose an area, then explore the dashboard to practise. The slides keep the original figures.
+            Select Chatsworth to find Busisiwe’s file, or All areas to see the full list.
           </p>
         </article>
       </section>
@@ -94,14 +93,11 @@
       >
         <article>
           <div class="label">UM-014 · Umlazi</div>
-          <h2>Check the original files</h2>
+          <h2>How much do we owe the college?</h2>
           <div class="split">
             <div>
-              <p>Lwazi’s row in Excel says R8 500. His college sent a different amount by email.</p>
-              <p>
-                The student number brings the invoice and award letter together in one folder. Choose a
-                file to check it.
-              </p>
+              <p>Lwazi’s tuition is overdue. His entry in Excel doesn’t match the college invoice.</p>
+              <p>Use his student number to check the signed award and the invoice.</p>
               <div id="sources"></div>
             </div>
             <div class="paper proof" id="proof" aria-live="polite"></div>
@@ -118,16 +114,19 @@
       >
         <article>
           <div class="label">Staff review &nbsp; / &nbsp; UM-014</div>
-          <h2>Should we correct the entry?</h2>
+          <h2>Which amount belongs in Excel?</h2>
           <div class="split">
             <div>
               <p>
                 The register says <b>R8 500</b>. The signed award and invoice both say <b>R5 800</b>.
               </p>
-              <p>The difference is R2 700. You can correct the entry or ask finance to check it.</p>
+              <p>
+                The 5 and the 8 are the wrong way round. That puts the entry R2 700 over the agreed
+                amount.
+              </p>
             </div>
             <div class="paper proof">
-              <div class="label">Proposed register change</div>
+              <div class="label">Excel register</div>
               <h3>R8 500 → R5 800</h3>
               <div id="decision" aria-live="polite"></div>
             </div>
@@ -143,18 +142,15 @@
         aria-label="Questions"
       >
         <article>
-          <div class="label">100 simulated staff questions</div>
-          <h2>What needs attention this month?</h2>
-          <p class="hint">
-            These five topics came up most often in 100 invented questions. The numbers show how many
-            questions belong to each topic.
-          </p>
+          <div class="label">Monthly report</div>
+          <h2>What’s still outstanding?</h2>
+          <p class="hint">Choose a question to see the answer and where the figures came from.</p>
           <div class="split asks">
             <div id="prompts"></div>
             <div class="paper proof" id="answer" aria-live="polite"></div>
           </div>
-          <button class="link" id="library">Browse all 100 questions</button>
-          <a class="launch" href="dashboard.html#ask">Look up a different question</a>
+          <button class="link" id="library">See 100 example questions</button>
+          <a class="launch" href="dashboard.html#ask">Search the register</a>
         </article>
       </section>
       <section
@@ -163,32 +159,26 @@
         data-start="40"
         data-duration="8"
         data-track-index="0"
-        aria-label="Impact"
+        aria-label="Time and errors"
       >
         <article>
-          <div class="label">Pilot targets · One monthly report</div>
-          <h2>How would we measure progress?</h2>
+          <div class="label">Monthly report · Example targets</div>
+          <h2>Would this save us time?</h2>
           <div class="split">
             <div class="paper">
-              <b>Staff time saved</b>
-              <h3>6 hours saved</h3>
-              <p>
-                If a report takes 2 hours instead of 8, including staff review, the team saves 75% of its
-                reporting time.
-              </p>
+              <b>Time to prepare the report</b>
+              <h3>8 hours to 2 hours</h3>
+              <p>That would save six hours a month, including the time it takes to check the figures.</p>
             </div>
             <div class="paper">
-              <b>Confirmed errors corrected</b>
-              <h3>12 to 18 fixes</h3>
-              <p>
-                With 20 known errors, correcting 12 means a 60% correction rate. Fixing 18 brings it to
-                90%.
-              </p>
+              <b>Errors corrected</b>
+              <h3>60% to 90%</h3>
+              <p>If the report contains 20 errors, the aim is to correct 18 instead of 12.</p>
             </div>
           </div>
           <p class="hint">
-            To test these estimates, give both teams the same sample files. Time each task and
-            independently check every correction and false alarm.
+            These are targets. To test them, prepare the same report both ways and check the results
+            against the original files.
           </p>
         </article>
       </section>
@@ -201,36 +191,34 @@
         aria-label="Board and privacy"
       >
         <article>
-          <div class="label">Privacy and oversight</div>
-          <h2>What does the board need to see?</h2>
+          <div class="label">Board report · March</div>
+          <h2>Why do we expect a R3 500 shortfall?</h2>
           <div class="columns">
             <div>
-              <b>Programme staff</b>
+              <b>Travel</b>
               <p>
-                Staff should see only their assigned folders. Keep identity documents and bank details
-                out of shared reports.
+                Visits to students will cost R4 500 more than planned if spending continues at this rate.
               </p>
             </div>
             <div>
-              <b>Finance staff</b>
+              <b>Office costs</b>
               <p>
-                Finance checks the invoice against the award. A separate signatory approves payment. This
-                dashboard cannot move money.
+                We expect to spend R1 000 less on systems and reporting. That leaves a projected
+                shortfall of R3 500.
               </p>
             </div>
             <div>
-              <b>Trustees and donors</b>
+              <b>Board decision</b>
               <p>
-                Review spending and overdue cases without student names. Trustees decide on budget
-                changes.
+                Ask for a revised travel plan. The R120 000 still available for bursaries is set aside
+                for students.
               </p>
             </div>
           </div>
           <p class="hint">
-            The sample board report flags a R3 500 operating shortfall. Its figures and controls are
-            fictional.
+            The board gets totals. Student names, documents and bank details stay out of the report.
           </p>
-          <a class="launch" href="dashboard.html#board">Review the board report</a>
+          <a class="launch" href="dashboard.html#board">Open the board report</a>
         </article>
       </section>
       <section
@@ -239,27 +227,24 @@
         data-start="56"
         data-duration="8"
         data-track-index="0"
-        aria-label="Pilot"
+        aria-label="Filing"
       >
         <article>
           <div class="split">
             <div>
-              <div class="label">Your turn</div>
-              <h2>File a document once.</h2>
+              <div class="label">Chatsworth · CH-007</div>
+              <h2>Does Busisiwe still need a call?</h2>
               <p>
-                Two attachments have arrived in the sample Outlook inbox. Check the student number and
-                choose “Verify and file”.
+                Open the inbox. Check her name and student number on the results statement, then choose
+                <b>Verify and file</b>.
               </p>
-              <a class="launch primary" href="dashboard.html">Review the inbox</a>
+              <a class="launch primary" href="dashboard.html">Open the inbox</a>
             </div>
             <div class="paper">
-              <h3>What changes?</h3>
-              <p>
-                The student drops off the missing document list. Download the updated register for Excel
-                or save the board report in Word.
-              </p>
-              <p>Use Reset demo to start again.</p>
-              <button data-go="1">Return to the register</button>
+              <h3>After filing</h3>
+              <p>Only one document is still missing. Busisiwe’s name comes off the follow-up list.</p>
+              <p>Download the updated list for Excel or save the board report in Word.</p>
+              <button data-go="1">Back to the register</button>
             </div>
           </div>
         </article>

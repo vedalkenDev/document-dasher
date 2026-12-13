@@ -10,15 +10,23 @@ const areas = [
     name: 'Umlazi',
     files: [
       ['UM-014', 'Overdue tuition', 'Compare the invoice and award before releasing funds.'],
-      ['UM-021', 'Missing registration', 'Request proof of registration from the student.'],
+      [
+        'UM-021',
+        'Registration to check',
+        'Itumeleng’s proof of registration is in the inbox. Check it before sending a reminder.',
+      ],
       ['UM-008', 'Renewal due 28 March', 'Check the latest results before the renewal meeting.'],
     ],
   },
   {
     name: 'Chatsworth',
     files: [
-      ['CH-003', 'Overdue housing payment', 'Confirm the accommodation invoice with finance.'],
-      ['CH-007', 'Missing results', 'Ask the institution for a verified results statement.'],
+      ['CH-003', 'Accommodation overdue', 'Confirm the accommodation invoice with finance.'],
+      [
+        'CH-007',
+        'Results to check',
+        'Busisiwe’s results are in the inbox. Match her name and student number before filing the attachment.',
+      ],
     ],
   },
   {
@@ -36,45 +44,40 @@ const sources = [
     'Bursary register',
     'R8 500',
     'March spreadsheet · Row 14',
-    'The team entered this tuition amount for UM-014. Payment was due on 10 March.',
+    'This is the amount in Excel. Payment was due on 10 March.',
   ],
+  ['Signed award', 'R5 800', 'Award letter · Page 2', 'This is the amount approved for March tuition.'],
   [
-    'Signed award',
-    'R5 800',
-    'Award letter · Page 2',
-    'The signed letter approves this amount for March tuition.',
-  ],
-  [
-    'Student account',
+    'College invoice',
     'R5 800',
     'March invoice · Line 1',
-    'The institution billed this amount. The payment log shows no matching transfer.',
+    'The college charged R5 800. Finance has no record of a payment yet.',
   ],
 ];
 const answers = {
   Coverage: [
     '24 students',
-    '24 of the 52 active bursary holders live in Umlazi. Three need a follow-up.',
+    'Three of the 24 students in Umlazi need a follow-up.',
     'March register · Home area',
   ],
   Payments: [
-    '2 overdue',
-    'UM-014 in Umlazi and CH-003 in Chatsworth. Ask finance to check the invoices before paying.',
+    'R10 000 overdue',
+    'R5 800 for Lwazi’s tuition and R4 200 for Tumelo’s accommodation. Finance needs to check both invoices.',
     'Payment log · Due before 15 March',
   ],
   Documents: [
-    '2 incomplete files',
-    'UM-021 needs proof of registration. CH-007 needs a results statement.',
+    '2 documents to check',
+    'Itumeleng’s proof of registration and Busisiwe’s results are in the inbox. Both still need checking.',
     'Document checklist · Missing items',
   ],
   Renewals: [
     '2 renewals',
-    'UM-008 is due on 28 March and PH-011 on 31 March. Check both files before the panel meets.',
+    'Review Tshepo’s bursary by 28 March and Samkelo’s by 31 March.',
     'Award letters · Review dates',
   ],
   Budget: [
     'R120 000 left',
-    'The annual budget is R1 200 000. Signed awards commit R1 080 000, including unpaid amounts.',
+    'Of the R1 200 000 bursary budget, R1 080 000 is already promised to students.',
     'Budget sheet · Uncommitted funds',
   ],
 };
@@ -107,23 +110,16 @@ function showSource(index) {
 }
 function decide(value) {
   $('#decision').innerHTML = value
-    ? `<p>${value === 'approve' ? 'Correction approved in this example. Finance still needs to authorise payment.' : 'On hold. Ask finance to verify the invoice. The register stays unchanged.'}</p><button data-decision="">Try again</button>`
-    : '<p>What would you do in this example?</p><button class="primary" data-decision="approve">Approve correction</button> <button data-decision="hold">Hold</button>';
+    ? `<p>${value === 'approve' ? 'You’ve approved the correction. Finance still needs to check the payment.' : 'The amount stays at R8 500 until finance checks the invoice.'}</p><button data-decision="">Change decision</button>`
+    : '<p>Correcting the amount won’t release any money.</p><button class="primary" data-decision="approve">Correct to R5 800</button> <button data-decision="hold">Refer to finance</button>';
 }
 function ask(index) {
   $('#prompts').innerHTML = topics
     .slice(0, 5)
-    .map((t, i) =>
-      choice(
-        groups[t][0].question,
-        groups[t].length + ' / 100',
-        `data-ask="${i}" aria-pressed="${i === index}"`,
-      ),
-    )
+    .map((t, i) => choice(groups[t][0].question, '→', `data-ask="${i}" aria-pressed="${i === index}"`))
     .join('');
   const [title, response, ref] = answers[topics[index]];
-  $('#answer').innerHTML =
-    `<small>Sample answer</small><h3>${title}</h3><p>${response}</p><b>${ref}</b>`;
+  $('#answer').innerHTML = `<h3>${title}</h3><p>${response}</p><b>${ref}</b>`;
 }
 function openPanel(title, html) {
   $('#dialogTitle').textContent = title;
@@ -133,8 +129,8 @@ function openPanel(title, html) {
 }
 $('#library').onclick = () => {
   openPanel(
-    '100 simulated questions',
-    `<p class="hint">Grouped by topic. The first question represents each topic.</p><select aria-label="Filter by topic"><option value="">All topics</option>${topics.map((t) => `<option value="${t}">${t} (${groups[t].length})</option>`).join('')}</select><ol></ol>`,
+    '100 example questions',
+    `<p class="hint">Choose a topic to narrow the list. These examples don’t come from a staff survey.</p><select aria-label="Filter by topic"><option value="">All topics</option>${topics.map((t) => `<option value="${t}">${t} (${groups[t].length})</option>`).join('')}</select><ol></ol>`,
   );
   const select = $('select');
   select.onchange = () => {
@@ -150,7 +146,7 @@ $('#close').onclick = () => dialog.close();
 showArea(0);
 showSource(0);
 decide('');
-ask(0);
+ask(1);
 $('#steps').innerHTML = slides
   .map((s, i) => `<button data-go="${i}" aria-label="${label(i)}"></button>`)
   .join('');
@@ -206,7 +202,7 @@ document.addEventListener('click', (e) => {
     const [id, task, note] = all.files.find((f) => f[0] === d.file);
     openPanel(
       id + ' · ' + task,
-      `<p>${note}</p>${id === 'UM-014' ? '<button class="primary" data-go="2">Check source files →</button>' : ''}`,
+      `<p>${note}</p>${id === 'UM-014' ? '<button class="primary" data-go="2">Check the amounts</button>' : ''}`,
     );
   }
 });
