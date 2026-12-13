@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 550">
+<defs>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#111d44"/></pattern>
+<linearGradient id="blue" x2=".3" y2="1"><stop stop-color="#476cff"/><stop offset="1" stop-color="#234ae3"/></linearGradient>
+</defs>
+<g fill="none" stroke="#172445" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-dasharray="6 10" stroke-width="2" d="M53 164C-13 265 65 314 109 268S26 213 29 347Q32 422 165 404M428 432C630 330 604 183 518 209Q478 224 522 247T554 103"/>
+<ellipse cx="307" cy="484" rx="196" ry="17" fill="url(#dots)" stroke="none"/>
+<g transform="rotate(-8 300 300)">
+<path fill="#142455" d="M95 435V168Q95 151 112 151H238L269 186H491Q507 186 507 205V441Q507 461 487 461H115Q95 461 95 435Z"/>
+<path fill="#ffae42" d="M87 428V160Q87 143 104 143H230L261 178H483Q499 178 499 197V433Q499 453 479 453H107Q87 453 87 428Z"/>
+<g transform="rotate(19 331 217)">
+<rect x="225" y="78" width="238" height="293" rx="9" fill="#d3deff"/>
+<path d="M368 108H436M368 124H420M368 140H430" stroke="#66779d" stroke-width="6"/>
+</g>
+<g transform="rotate(-5 278 214)">
+<rect x="145" y="81" width="234" height="292" rx="9" fill="#fffdf5"/>
+<circle cx="210" cy="158" r="39" fill="#ffdb9c" stroke="none"/>
+<path fill="#172445" d="M180 184Q210 139 240 184Q211 211 180 184"/>
+<circle cx="210" cy="148" r="15" fill="#172445"/>
+<path d="M269 139H348M269 158H330M269 177H309" stroke-width="8"/>
+<path d="M173 224H350M173 244H310" stroke="#a7b4d6" stroke-width="7"/>
+<path fill="#172445" d="M173 117V98L211 86L247 98V117Q213 103 173 117Z"/>
+<path fill="#3157ea" d="M148 93L212 69L273 93L211 111Z"/><path d="M155 97V126"/><circle cx="155" cy="128" r="4" fill="#ffad40"/>
+</g>
+<path fill="url(#blue)" d="M87 433L61 278Q58 258 77 258H245Q259 258 268 247L291 222Q297 215 313 215H515Q535 215 531 237L500 435Q497 454 479 454H108Q90 454 87 433Z"/>
+<path stroke="#88a8ff" d="M74 279Q72 269 85 269H249Q265 269 276 256L300 231Q304 226 318 226H512" stroke-width="4"/>
+<path d="M93 385L101 431Q102 442 114 442H478Q486 442 489 430L502 354Q431 431 93 385" fill="url(#dots)" opacity=".38" stroke="none"/>
+<rect x="120" y="304" width="156" height="55" rx="6" fill="#fffcf1"/>
+<text x="198" y="339" fill="#172445" stroke="none" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="19" letter-spacing="2">BURSARIES</text>
+<circle cx="446" cy="381" r="76" fill="#172445"/>
+<circle cx="441" cy="374" r="76" fill="#ffb341"/>
+<circle cx="441" cy="374" r="64" stroke-width="2" stroke-dasharray="3 6"/>
+<path d="M406 374L431 400L478 350" stroke-width="17"/>
+</g>
+<path fill="#ffb341" d="M75 45Q78 86 113 90Q78 94 75 135Q71 94 37 90Q71 86 75 45Z"/>
+<path d="M456 57L465 24M478 70L506 48M489 91L518 89" stroke-width="6"/>
+<path fill="#3157ea" d="M103 433Q106 464 132 467Q105 470 103 500Q100 470 75 467Q100 464 103 433Z"/>
+</g></svg>
