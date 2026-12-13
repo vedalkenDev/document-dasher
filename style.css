@@ -86,3 +86,7 @@ header small:before{display:none}
 }
 section{width:100%}
 .choice small{font-size:.88em}
+.launchrow{display:flex;gap:.65em;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.launch{display:inline-block;color:var(--blue);font-size:.92em;font-weight:800;text-underline-offset:.26em;padding:.7em}
+.launchrow .launch{background:var(--blue);color:white;text-decoration:none;border-radius:2em;padding:.62em 1.1em}
+.launch:hover{color:var(--ink);background:var(--soft);border-radius:2em}

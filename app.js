@@ -5,21 +5,24 @@ const label = index => slides[index].getAttribute('aria-label');
 const number = index => String(index + 1).padStart(2, '0');
 const choice = (text, tag, action) => `<button class="choice" ${action}>${text}<small>${tag}</small></button>`;
 const areas = [
-  {name:'Soweto', count:24, files:[
+  {name:'Soweto', files:[
     ['SW-014','Overdue tuition','Compare the invoice and award before releasing funds.'],
     ['SW-021','Missing registration','Request proof of registration from the student.'],
     ['SW-008','Renewal due 28 March','Check the latest results before the renewal meeting.']
   ]},
-  {name:'Alexandra', count:16, files:[
+  {name:'Alexandra', files:[
     ['AX-003','Overdue housing payment','Confirm the accommodation invoice with finance.'],
     ['AX-007','Missing results','Ask the institution for a verified results statement.']
   ]},
-  {name:'Diepsloot', count:12, files:[
+  {name:'Diepsloot', files:[
     ['DP-011','Renewal due 31 March','Confirm next term’s fees with the institution.']
   ]}
 ];
-const all = {name:'All areas', count:areas.reduce((n,a)=>n+a.count,0), files:areas.flatMap(a=>a.files)};
+const all = {name:'All areas', files:areas.flatMap(a=>a.files)};
 areas.push(all);
+for (const area of areas) {
+  area.count = register.filter(student => area === all || student.area === area.name).length;
+}
 const sources = [
   ['Bursary register','R8 500','March spreadsheet · Row 14','The team entered this tuition amount for SW-014. Payment was due on 10 March.'],
   ['Signed award','R5 800','Award letter · Page 2','The signed letter approves this amount for March tuition.'],
@@ -36,6 +39,7 @@ const groups = Object.groupBy(window.questions, q=>q.topic);
 const topics = Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length);
 function showArea(index){
   const area=areas[index];
+  $('#explore').href='dashboard.html?area='+encodeURIComponent(area.name);
   $('#areas').innerHTML=areas.map((a,i)=>`<button data-area="${i}" aria-pressed="${i===index}">${a.name}</button>`).join('');
   $('#stats').innerHTML=[[area.count,'Sponsored students'],[area.files.length,'Need follow-up'],[area.count-area.files.length,'Up to date']].map(([n,s])=>`<div><strong>${n}</strong>${s}</div>`).join('');
   $('#queue').textContent=area.name+' · Open files';
@@ -127,3 +131,9 @@ document.addEventListener('keydown',e=>{
 });
 displaySlide(0);
 tl.seek(.4);
+
+if(location.hash==='#dashboard'){
+  const selected=new URLSearchParams(location.search).get('area');
+  showArea(Math.max(0,areas.findIndex(a=>a.name===selected)));
+  go(1);
+}
