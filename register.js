@@ -1,63 +1,755 @@
-// Synthetic records for the walkthrough. Every student and college is invented.
-window.register = (() => {
-  const names =
-    `Lerato Mokwena,Sipho Dladla,Nomvula Khoza,Thabang Moloi,Ayanda Zwane,Kagiso Letsoalo,Zanele Mthethwa,Tshepo Radebe,Palesa Motaung,Bongani Shabangu,Refilwe Tsotetsi,Mandla Nkabinde,Dineo Seabi,Lwazi Gumede,Naledi Phiri,Sibusiso Hadebe,Boitumelo Kekana,Nokuthula Msimang,Katlego Mabaso,Thandeka Buthelezi,Itumeleng Selepe,Musa Ndaba,Keabetswe Molapo,Andile Xaba,
-Rendani Netshifhefhe,Precious Makhubela,Tumelo Ramaphala,Fikile Mnisi,Lindani Cele,Mpho Mashego,Busisiwe Sithole,Vusi Maseko,Khanyisile Ngobeni,Tebogo Lekalakala,Siyabonga Majola,Amogelang Tladi,Hlengiwe Ntuli,Karabo Maponya,Themba Mahlangu,Lesedi Chauke,
-Nomfundo Jali,Ofentse Mogale,Xolani Sibeko,Rorisang Thobejane,Zinhle Nxumalo,Johannes Malatji,Unathi Mbatha,Masego Dikgale,Wandile Skosana,Livhuwani Mudau,Samkelo Tshabalala,Gugu Mabena`.split(
-      /,\s*/,
-    );
-  const institutions = [
-    'Marula Bay College',
-    'Copper Reef College',
-    'Blue Crane Institute',
-    'Kite Hill College',
-    'Amber Veld College',
-  ];
-  const courses = [
-    'Nursing',
-    'Accounting',
-    'Civil Engineering',
-    'Information Technology',
-    'Teaching',
-    'Electrical Engineering',
-    'Social Work',
-  ];
-  // 13 awards total R270 000. Four rounds cover 52 students and total R1 080 000.
-  const awards = [
-    18000, 24000, 20000, 22000, 16000, 25000, 21000, 19000, 23000, 20500, 17500, 24500, 19500,
-  ];
-  const paidShare = [0.25, 0.4, 0.3, 0.5, 0.35];
-  const issues = {
-    'UM-014': 'payment',
-    'CH-003': 'payment',
-    'UM-021': 'document',
-    'CH-007': 'document',
-    'UM-008': 'renewal',
-    'PH-011': 'renewal',
-  };
-  return [
-    ['UM', 'Umlazi', 24],
-    ['CH', 'Chatsworth', 16],
-    ['PH', 'Phoenix', 12],
+// Generated from the fictional Durban folders by index-folders.mjs.
+window.register = [
+  {
+    "id": "UM-001",
+    "name": "Lerato Mokwena",
+    "area": "Umlazi",
+    "institution": "Marula Bay College",
+    "course": "Nursing",
+    "year": 1,
+    "award": 18000,
+    "paid": 4500,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-002",
+    "name": "Sipho Dladla",
+    "area": "Umlazi",
+    "institution": "Copper Reef College",
+    "course": "Accounting",
+    "year": 2,
+    "award": 24000,
+    "paid": 9600,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-003",
+    "name": "Nomvula Khoza",
+    "area": "Umlazi",
+    "institution": "Blue Crane Institute",
+    "course": "Civil Engineering",
+    "year": 3,
+    "award": 20000,
+    "paid": 6000,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-004",
+    "name": "Thabang Moloi",
+    "area": "Umlazi",
+    "institution": "Kite Hill College",
+    "course": "Information Technology",
+    "year": 1,
+    "award": 22000,
+    "paid": 11000,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-005",
+    "name": "Ayanda Zwane",
+    "area": "Umlazi",
+    "institution": "Amber Veld College",
+    "course": "Teaching",
+    "year": 2,
+    "award": 16000,
+    "paid": 5600,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-006",
+    "name": "Kagiso Letsoalo",
+    "area": "Umlazi",
+    "institution": "Marula Bay College",
+    "course": "Electrical Engineering",
+    "year": 3,
+    "award": 25000,
+    "paid": 6300,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-007",
+    "name": "Zanele Mthethwa",
+    "area": "Umlazi",
+    "institution": "Copper Reef College",
+    "course": "Social Work",
+    "year": 1,
+    "award": 21000,
+    "paid": 8400,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-008",
+    "name": "Tshepo Radebe",
+    "area": "Umlazi",
+    "institution": "Blue Crane Institute",
+    "course": "Nursing",
+    "year": 2,
+    "award": 19000,
+    "paid": 5700,
+    "issue": "renewal",
+    "review": "2026-03-28",
+    "missing": []
+  },
+  {
+    "id": "UM-009",
+    "name": "Palesa Motaung",
+    "area": "Umlazi",
+    "institution": "Kite Hill College",
+    "course": "Accounting",
+    "year": 3,
+    "award": 23000,
+    "paid": 11500,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-010",
+    "name": "Bongani Shabangu",
+    "area": "Umlazi",
+    "institution": "Amber Veld College",
+    "course": "Civil Engineering",
+    "year": 1,
+    "award": 20500,
+    "paid": 7200,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-011",
+    "name": "Refilwe Tsotetsi",
+    "area": "Umlazi",
+    "institution": "Marula Bay College",
+    "course": "Information Technology",
+    "year": 2,
+    "award": 17500,
+    "paid": 4400,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-012",
+    "name": "Mandla Nkabinde",
+    "area": "Umlazi",
+    "institution": "Copper Reef College",
+    "course": "Teaching",
+    "year": 3,
+    "award": 24500,
+    "paid": 9800,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-013",
+    "name": "Dineo Seabi",
+    "area": "Umlazi",
+    "institution": "Blue Crane Institute",
+    "course": "Electrical Engineering",
+    "year": 1,
+    "award": 19500,
+    "paid": 5900,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-014",
+    "name": "Lwazi Gumede",
+    "area": "Umlazi",
+    "institution": "Kite Hill College",
+    "course": "Social Work",
+    "year": 2,
+    "award": 18000,
+    "paid": 9000,
+    "issue": "payment",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-015",
+    "name": "Naledi Phiri",
+    "area": "Umlazi",
+    "institution": "Amber Veld College",
+    "course": "Nursing",
+    "year": 3,
+    "award": 24000,
+    "paid": 8400,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-016",
+    "name": "Sibusiso Hadebe",
+    "area": "Umlazi",
+    "institution": "Marula Bay College",
+    "course": "Accounting",
+    "year": 1,
+    "award": 20000,
+    "paid": 5000,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-017",
+    "name": "Boitumelo Kekana",
+    "area": "Umlazi",
+    "institution": "Copper Reef College",
+    "course": "Civil Engineering",
+    "year": 2,
+    "award": 22000,
+    "paid": 8800,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-018",
+    "name": "Nokuthula Msimang",
+    "area": "Umlazi",
+    "institution": "Blue Crane Institute",
+    "course": "Information Technology",
+    "year": 3,
+    "award": 16000,
+    "paid": 4800,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-019",
+    "name": "Katlego Mabaso",
+    "area": "Umlazi",
+    "institution": "Kite Hill College",
+    "course": "Teaching",
+    "year": 1,
+    "award": 25000,
+    "paid": 12500,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-020",
+    "name": "Thandeka Buthelezi",
+    "area": "Umlazi",
+    "institution": "Amber Veld College",
+    "course": "Electrical Engineering",
+    "year": 2,
+    "award": 21000,
+    "paid": 7300,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-021",
+    "name": "Itumeleng Selepe",
+    "area": "Umlazi",
+    "institution": "Marula Bay College",
+    "course": "Social Work",
+    "year": 3,
+    "award": 19000,
+    "paid": 4800,
+    "issue": "document",
+    "review": "2026-11-30",
+    "missing": [
+      "Proof of registration"
+    ]
+  },
+  {
+    "id": "UM-022",
+    "name": "Musa Ndaba",
+    "area": "Umlazi",
+    "institution": "Copper Reef College",
+    "course": "Nursing",
+    "year": 1,
+    "award": 23000,
+    "paid": 9200,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-023",
+    "name": "Keabetswe Molapo",
+    "area": "Umlazi",
+    "institution": "Blue Crane Institute",
+    "course": "Accounting",
+    "year": 2,
+    "award": 20500,
+    "paid": 6200,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "UM-024",
+    "name": "Andile Xaba",
+    "area": "Umlazi",
+    "institution": "Kite Hill College",
+    "course": "Civil Engineering",
+    "year": 3,
+    "award": 17500,
+    "paid": 8800,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "CH-001",
+    "name": "Rendani Netshifhefhe",
+    "area": "Chatsworth",
+    "institution": "Amber Veld College",
+    "course": "Information Technology",
+    "year": 1,
+    "award": 24500,
+    "paid": 8600,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "CH-002",
+    "name": "Precious Makhubela",
+    "area": "Chatsworth",
+    "institution": "Marula Bay College",
+    "course": "Teaching",
+    "year": 2,
+    "award": 19500,
+    "paid": 4900,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "CH-003",
+    "name": "Tumelo Ramaphala",
+    "area": "Chatsworth",
+    "institution": "Copper Reef College",
+    "course": "Electrical Engineering",
+    "year": 3,
+    "award": 18000,
+    "paid": 7200,
+    "issue": "payment",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "CH-004",
+    "name": "Fikile Mnisi",
+    "area": "Chatsworth",
+    "institution": "Blue Crane Institute",
+    "course": "Social Work",
+    "year": 1,
+    "award": 24000,
+    "paid": 7200,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "CH-005",
+    "name": "Lindani Cele",
+    "area": "Chatsworth",
+    "institution": "Kite Hill College",
+    "course": "Nursing",
+    "year": 2,
+    "award": 20000,
+    "paid": 10000,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "CH-006",
+    "name": "Mpho Mashego",
+    "area": "Chatsworth",
+    "institution": "Amber Veld College",
+    "course": "Accounting",
+    "year": 3,
+    "award": 22000,
+    "paid": 7700,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "CH-007",
+    "name": "Busisiwe Sithole",
+    "area": "Chatsworth",
+    "institution": "Marula Bay College",
+    "course": "Civil Engineering",
+    "year": 1,
+    "award": 16000,
+    "paid": 4000,
+    "issue": "document",
+    "review": "2026-11-30",
+    "missing": [
+      "Results statement"
+    ]
+  },
+  {
+    "id": "CH-008",
+    "name": "Vusi Maseko",
+    "area": "Chatsworth",
+    "institution": "Copper Reef College",
+    "course": "Information Technology",
+    "year": 2,
+    "award": 25000,
+    "paid": 10000,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "CH-009",
+    "name": "Khanyisile Ngobeni",
+    "area": "Chatsworth",
+    "institution": "Blue Crane Institute",
+    "course": "Teaching",
+    "year": 3,
+    "award": 21000,
+    "paid": 6300,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "CH-010",
+    "name": "Tebogo Lekalakala",
+    "area": "Chatsworth",
+    "institution": "Kite Hill College",
+    "course": "Electrical Engineering",
+    "year": 1,
+    "award": 19000,
+    "paid": 9500,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "CH-011",
+    "name": "Siyabonga Majola",
+    "area": "Chatsworth",
+    "institution": "Amber Veld College",
+    "course": "Social Work",
+    "year": 2,
+    "award": 23000,
+    "paid": 8000,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "CH-012",
+    "name": "Amogelang Tladi",
+    "area": "Chatsworth",
+    "institution": "Marula Bay College",
+    "course": "Nursing",
+    "year": 3,
+    "award": 20500,
+    "paid": 5100,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "CH-013",
+    "name": "Hlengiwe Ntuli",
+    "area": "Chatsworth",
+    "institution": "Copper Reef College",
+    "course": "Accounting",
+    "year": 1,
+    "award": 17500,
+    "paid": 7000,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "CH-014",
+    "name": "Karabo Maponya",
+    "area": "Chatsworth",
+    "institution": "Blue Crane Institute",
+    "course": "Civil Engineering",
+    "year": 2,
+    "award": 24500,
+    "paid": 7400,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "CH-015",
+    "name": "Themba Mahlangu",
+    "area": "Chatsworth",
+    "institution": "Kite Hill College",
+    "course": "Information Technology",
+    "year": 3,
+    "award": 19500,
+    "paid": 9800,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "CH-016",
+    "name": "Lesedi Chauke",
+    "area": "Chatsworth",
+    "institution": "Amber Veld College",
+    "course": "Teaching",
+    "year": 1,
+    "award": 18000,
+    "paid": 6300,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "PH-001",
+    "name": "Nomfundo Jali",
+    "area": "Phoenix",
+    "institution": "Marula Bay College",
+    "course": "Electrical Engineering",
+    "year": 2,
+    "award": 24000,
+    "paid": 6000,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "PH-002",
+    "name": "Ofentse Mogale",
+    "area": "Phoenix",
+    "institution": "Copper Reef College",
+    "course": "Social Work",
+    "year": 3,
+    "award": 20000,
+    "paid": 8000,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "PH-003",
+    "name": "Xolani Sibeko",
+    "area": "Phoenix",
+    "institution": "Blue Crane Institute",
+    "course": "Nursing",
+    "year": 1,
+    "award": 22000,
+    "paid": 6600,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "PH-004",
+    "name": "Rorisang Thobejane",
+    "area": "Phoenix",
+    "institution": "Kite Hill College",
+    "course": "Accounting",
+    "year": 2,
+    "award": 16000,
+    "paid": 8000,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "PH-005",
+    "name": "Zinhle Nxumalo",
+    "area": "Phoenix",
+    "institution": "Amber Veld College",
+    "course": "Civil Engineering",
+    "year": 3,
+    "award": 25000,
+    "paid": 8800,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "PH-006",
+    "name": "Johannes Malatji",
+    "area": "Phoenix",
+    "institution": "Marula Bay College",
+    "course": "Information Technology",
+    "year": 1,
+    "award": 21000,
+    "paid": 5300,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "PH-007",
+    "name": "Unathi Mbatha",
+    "area": "Phoenix",
+    "institution": "Copper Reef College",
+    "course": "Teaching",
+    "year": 2,
+    "award": 19000,
+    "paid": 7600,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "PH-008",
+    "name": "Masego Dikgale",
+    "area": "Phoenix",
+    "institution": "Blue Crane Institute",
+    "course": "Electrical Engineering",
+    "year": 3,
+    "award": 23000,
+    "paid": 6900,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "PH-009",
+    "name": "Wandile Skosana",
+    "area": "Phoenix",
+    "institution": "Kite Hill College",
+    "course": "Social Work",
+    "year": 1,
+    "award": 20500,
+    "paid": 10300,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "PH-010",
+    "name": "Livhuwani Mudau",
+    "area": "Phoenix",
+    "institution": "Amber Veld College",
+    "course": "Nursing",
+    "year": 2,
+    "award": 17500,
+    "paid": 6100,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  },
+  {
+    "id": "PH-011",
+    "name": "Samkelo Tshabalala",
+    "area": "Phoenix",
+    "institution": "Marula Bay College",
+    "course": "Accounting",
+    "year": 3,
+    "award": 24500,
+    "paid": 6100,
+    "issue": "renewal",
+    "review": "2026-03-31",
+    "missing": []
+  },
+  {
+    "id": "PH-012",
+    "name": "Gugu Mabena",
+    "area": "Phoenix",
+    "institution": "Copper Reef College",
+    "course": "Civil Engineering",
+    "year": 1,
+    "award": 19500,
+    "paid": 7800,
+    "issue": "",
+    "review": "2026-11-30",
+    "missing": []
+  }
+];
+window.programme = {
+  "date": "2026-03-15",
+  "bursaryLimit": 1200000,
+  "overheads": [
+    {
+      "item": "Programme staff",
+      "limit": 80000,
+      "spent": 18000,
+      "forecast": 80000
+    },
+    {
+      "item": "Travel and student visits",
+      "limit": 24000,
+      "spent": 7200,
+      "forecast": 28500
+    },
+    {
+      "item": "Systems and reporting",
+      "limit": 16000,
+      "spent": 3500,
+      "forecast": 15000
+    }
+  ],
+  "cases": {
+    "UM-008": {
+      "item": "28 March",
+      "source": "Award review date"
+    },
+    "UM-014": {
+      "item": "Tuition",
+      "amount": 5800,
+      "due": "10 March",
+      "entry": 8500,
+      "approved": 5800,
+      "source": "Award, invoice and payment register"
+    },
+    "UM-021": {
+      "item": "Proof of registration",
+      "source": "Student folder checklist"
+    },
+    "CH-003": {
+      "item": "Accommodation",
+      "amount": 4200,
+      "due": "12 March",
+      "entry": 4200,
+      "approved": 4200,
+      "source": "Award, invoice and payment register"
+    },
+    "CH-007": {
+      "item": "Results statement",
+      "source": "Student folder checklist"
+    },
+    "PH-011": {
+      "item": "31 March",
+      "source": "Award review date"
+    }
+  },
+  "incoming": [
+    {
+      "id": "CH-007",
+      "type": "Results statement",
+      "file": "CH-007.eml",
+      "attachment": "Fictional practice document\r\nResults statement\r\nStudent ID: CH-007\r\nStudent: Busisiwe Sithole\r\nCollege: Marula Bay College\r\nYear: 2026"
+    },
+    {
+      "id": "UM-021",
+      "type": "Proof of registration",
+      "file": "UM-021.eml",
+      "attachment": "Fictional practice document\r\nProof of registration\r\nStudent ID: UM-021\r\nStudent: Itumeleng Selepe\r\nCollege: Marula Bay College\r\nYear: 2026"
+    }
   ]
-    .flatMap(([prefix, area, count]) =>
-      Array.from({ length: count }, (_, n) => ({
-        id: `${prefix}-${String(n + 1).padStart(3, '0')}`,
-        area,
-      })),
-    )
-    .map(({ id, area }, i) => {
-      const award = awards[i % awards.length];
-      return {
-        id,
-        name: names[i],
-        area,
-        institution: institutions[i % institutions.length],
-        course: courses[i % courses.length],
-        year: (i % 3) + 1,
-        award,
-        paid: Math.round((award * paidShare[i % paidShare.length]) / 100) * 100,
-        issue: issues[id] || '',
-      };
-    });
-})();
+};

@@ -5,37 +5,20 @@ const sum = (rows, key) => rows.reduce((total, row) => total + row[key], 0);
 const areas = ['All areas', ...new Set(register.map((r) => r.area))];
 const initial = new URLSearchParams(location.search).get('area');
 let area = areas.includes(initial) ? initial : areas[0];
-const cases = {
-  'UM-014': {
-    item: 'Tuition',
-    amount: 5800,
-    due: '10 March',
-    source: 'Award letter p. 2 and March invoice, line 1',
-  },
-  'CH-003': {
-    item: 'Accommodation',
-    amount: 4200,
-    due: '12 March',
-    source: 'Residence invoice, line 1 and payment log',
-  },
-  'UM-021': { item: 'Proof of registration', source: 'Registration checklist, item 2' },
-  'CH-007': { item: 'Results statement', source: 'Academic checklist, item 3' },
-  'UM-008': { item: '28 March', source: 'Award letter, renewal clause' },
-  'PH-011': { item: '31 March', source: 'Award letter, renewal clause' },
-};
+const { cases, incoming } = programme;
 const labels = {
   payment: 'Overdue payment',
   document: 'Missing document',
   renewal: 'Renewal due',
   clear: 'Up to date',
 };
-const key = 'dasher.practice.v1';
+const key = 'dasher.durban.v3';
 let historyLog = JSON.parse(sessionStorage.getItem(key) || '[]');
 const actions = {
-  correct: 'Corrected tuition from R8 500 to R5 800',
+  correct: 'Corrected the register to match the signed award',
   hold: 'Referred to finance',
   payment: 'Recorded payment',
-  document: 'Verified document',
+  document: 'Document verified and filed',
   renewal: 'Completed renewal review',
 };
 function records() {
@@ -60,6 +43,7 @@ const match = (r, status) =>
 const button = (text, attrs) => `<button ${attrs}>${text}</button>`;
 const badge = (r) => `<span class="badge ${r.status}">${labels[r.status]}</span>`;
 function render() {
+  renderInbox();
   $('back').href = 'index.html?area=' + encodeURIComponent(area) + '#dashboard';
   $('changes').textContent = historyLog.length;
   $('areas').innerHTML = areas
@@ -68,9 +52,11 @@ function render() {
   const rows = scope();
   const pending = rows.filter((r) => r.status !== 'clear');
   const next =
-    pending.find((r) => r.id === 'UM-014' && !r.held) || pending.find((r) => !r.held) || pending[0];
+    pending.find((r) => r.status === 'payment' && cases[r.id].entry !== cases[r.id].amount && !r.held) ||
+    pending.find((r) => !r.held) ||
+    pending[0];
   const step =
-    next?.id === 'UM-014' && !next.corrected
+    next?.status === 'payment' && cases[next.id].entry !== cases[next.id].amount && !next.corrected
       ? 'Compare the invoice with the award letter.'
       : {
           payment: 'Check the payment with finance.',
@@ -174,17 +160,30 @@ function task(r) {
     );
   let content;
   if (r.issue === 'payment') {
-    const mismatch = r.id === 'UM-014' && !r.corrected;
+    const mismatch = (c.entry !== c.amount || c.approved !== c.amount) && !r.corrected;
     content = `<h3>${c.item} · Due ${c.due}</h3>${facts([
-      ['Register', money(mismatch ? 8500 : c.amount)],
+      ['Register', money(mismatch ? c.entry : c.amount)],
       ['Invoice', money(c.amount)],
     ])}`;
     content += mismatch
-      ? `<p>The signed award confirms R5 800. The register is R2 700 too high.</p>
-      ${act('correct', 'Correct to R5 800')}${r.held ? '<p>On hold for finance review.</p>' : act('hold', 'Ask finance to check')}`
+      ? `<p>The signed award confirms ${money(c.approved)}. The register differs by ${money(Math.abs(c.entry - c.approved))}.</p>
+      ${c.approved === c.amount ? act('correct', 'Correct to ' + money(c.approved)) : 'The invoice also differs. Refer it to finance.'}${r.held ? '<p>On hold for finance review.</p>' : act('hold', 'Ask finance to check')}`
       : `<p>${r.corrected ? 'Amount corrected. ' : ''}Record the transfer once finance confirms it. This exercise sends no money.</p>${act('payment', 'Record ' + money(c.amount) + ' as paid')}`;
   } else if (r.issue === 'document') {
-    content = `<h3>${c.item}</h3><p>In this exercise, the student has sent the file. Mark it verified once you’ve checked it.</p>${act('document', 'Mark document verified')}`;
+    const message = incoming.find((m) => m.id === r.id);
+    content = message
+      ? `<h3>${c.item}</h3><p>Outlook attachment · ${message.file}</p>
+      <div class="attachment">${message.attachment
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .split(/\r?\n/)
+        .slice(1)
+        .map((line) => `<div>${line}</div>`)
+        .join('')}</div>
+      <p>The name and student number match. Check the attachment before filing it.</p>
+      ${act('document', 'Verify and file')} <button data-finish>Leave for later</button>`
+      : `<h3>${c.item}</h3><p>Waiting for the student to send this document.</p>`;
   } else {
     content = `<h3>Review due ${c.item}</h3><p>Check the results and next term’s fees. Completing this review does not grant a new award.</p>${act('renewal', 'Complete review')}`;
   }
@@ -201,7 +200,20 @@ function profile(id) {
       ['Paid to date', money(r.paid)],
       ['Committed balance', money(r.award - r.paid)],
     ])}
-    ${task(r)}<p>Sources · 2026 bursary register and payment log, ${r.id}</p>${activity(historyLog.filter((e) => e.id === id))}`,
+    ${task(r)}<details class="sources"><summary>Student folder · ${r.area} / ${r.id}</summary>
+ ${facts([
+   ['Award letter', money(r.award)],
+   ['Payments in Excel', money(r.paid)],
+   [
+     'Proof of registration',
+     r.status === 'document' && cases[r.id].item === 'Proof of registration' ? 'To file' : 'Filed',
+   ],
+   [
+     'Results statement',
+     r.status === 'document' && cases[r.id].item === 'Results statement' ? 'To file' : 'Filed',
+   ],
+   ['Review date', r.review],
+ ])}</details>${activity(historyLog.filter((e) => e.id === id))}`,
   );
 }
 function activity(events) {
@@ -214,6 +226,34 @@ function activity(events) {
           .join('')
     : '';
 }
+function pendingMail() {
+  return incoming.filter((m) =>
+    records().some(
+      (r) => r.id === m.id && r.status === 'document' && (area === areas[0] || area === r.area),
+    ),
+  );
+}
+function renderInbox() {
+  const messages = pendingMail();
+  $('inboxTitle').textContent = messages.length
+    ? messages.length + (messages.length === 1 ? ' document needs' : ' documents need') + ' checking'
+    : 'No documents waiting';
+  $('inboxHint').textContent = messages.length
+    ? 'We matched each attachment to a student folder. Check the details and file it.'
+    : 'All incoming documents for this selection have been filed.';
+  $('inboxOpen').hidden = !messages.length;
+}
+$('inboxOpen').onclick = () => profile(pendingMail()[0].id);
+$('word').onclick = downloadWord;
+$('findToggle').onclick = () => {
+  const visible = $('ask').hidden;
+  $('ask').hidden = !visible;
+  $('findToggle').setAttribute('aria-expanded', String(visible));
+  if (visible) {
+    startSearch();
+    $('question').focus();
+  }
+};
 const prompts = [
   'Who needs attention?',
   'Which payments are overdue?',
@@ -226,16 +266,18 @@ let worker,
   lastQuestion = '',
   lastHint,
   matched = null;
-const semanticReady = new Promise((resolve) => {
-  if (location.protocol === 'file:' || !window.Worker) return resolve(false);
-  worker = new Worker('language/model.js');
-  worker.onerror = () => resolve(false);
-  worker.onmessage = ({ data }) => resolve(Boolean(data.ready));
-});
+let semanticReady;
+const startSearch = () =>
+  (semanticReady ??= new Promise((resolve) => {
+    if (location.protocol === 'file:' || !window.Worker) return resolve(false);
+    worker = new Worker('language/model.js');
+    worker.onerror = () => resolve(false);
+    worker.onmessage = ({ data }) => resolve(Boolean(data.ready));
+  }));
 function semanticIntent(question, id) {
   return new Promise((resolve) => {
     const timeout = setTimeout(() => resolve(undefined), 4500);
-    semanticReady.then((ok) => {
+    startSearch().then((ok) => {
       if (!ok || id !== request) {
         clearTimeout(timeout);
         resolve(undefined);
@@ -318,7 +360,7 @@ $('questionForm').onsubmit = (e) => {
   e.preventDefault();
   submitQuestion($('question').value);
 };
-if (location.hash === '#ask') $('question').focus();
+
 function clearAnswer() {
   request++;
   lastQuestion = '';
@@ -397,7 +439,8 @@ document.addEventListener('click', (e) => {
     render();
     const updated = records().find((r) => r.id === d.student);
     if (updated.status === 'clear') {
-      const next = scope().find((r) => r.status !== 'clear');
+      const next =
+        scope().find((r) => r.id === pendingMail()[0]?.id) || scope().find((r) => r.status !== 'clear');
       open(
         'Saved in this demo',
         updated.name,
@@ -444,3 +487,4 @@ $('print').onclick = () => window.print();
 $('boardTab').onclick = () => viewBoard(true);
 $('staffTab').onclick = () => viewBoard(false);
 if (location.hash === '#board') viewBoard(true);
+if (location.hash === '#ask') $('findToggle').click();

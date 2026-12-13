@@ -622,3 +622,54 @@ tfoot {
     gap: 6px;
   }
 }
+.inbox {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+  background: #e6efe7;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  border-left: 4px solid var(--green);
+}
+.inbox p {
+  margin: 5px 0 0;
+}
+.inbox h2 {
+  margin-top: 4px;
+}
+.inbox .controls {
+  flex-shrink: 0;
+}
+.attachment {
+  padding: 14px;
+  background: white;
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.attachment div:first-child {
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.sources {
+  margin: 16px 0;
+}
+.sources summary {
+  width: auto;
+  font-weight: 700;
+}
+@media (max-width: 900px) {
+  .inbox {
+    align-items: start;
+    flex-direction: column;
+    padding: 14px;
+  }
+  .inbox .controls,
+  #board > .bar {
+    flex-wrap: wrap;
+  }
+  .inbox button {
+    padding: 10px;
+    font-size: 13px;
+  }
+}

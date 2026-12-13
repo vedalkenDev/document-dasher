@@ -1,9 +1,4 @@
-const bursaryLimit = 1200000;
-const overheads = [
-  { item: 'Programme staff', limit: 80000, spent: 18000, forecast: 80000 },
-  { item: 'Travel and student visits', limit: 24000, spent: 7200, forecast: 28500 },
-  { item: 'Systems and reporting', limit: 16000, spent: 3500, forecast: 15000 },
-];
+const { bursaryLimit, overheads } = programme;
 function boardFigures(rows) {
   const total = (items, key) => items.reduce((n, r) => n + r[key], 0);
   const limit = total(overheads, 'limit'),
@@ -24,7 +19,9 @@ function boardFigures(rows) {
     due: late.reduce((n, r) => n + cases[r.id].amount, 0),
     docs: open.filter((r) => r.status === 'document').length,
     renewals: open.filter((r) => r.status === 'renewal').length,
-    mismatch: rows.some((r) => r.id === 'UM-014' && !r.corrected),
+    mismatch: rows.some(
+      (r) => r.status === 'payment' && cases[r.id].entry !== cases[r.id].amount && !r.corrected,
+    ),
   };
 }
 function governanceAnswer(q, rows) {

@@ -26,27 +26,39 @@
           ><button id="boardTab" aria-pressed="false">Board report</button>
         </nav>
       </div>
-      <p class="notice">
-        Independent demonstration. All records, budgets and approval rules are fictional.
-      </p>
+      <p class="notice">Fictional case study. No connection to a live mailbox or student records.</p>
       <section id="board" hidden>
         <div class="bar">
-          <b>All areas · 2026 financial year</b><button id="print">Print report</button>
+          <b>All areas · 2026 financial year</b>
+          <div class="controls">
+            <button id="word" class="primary">Save in Word</button><button id="print">Print</button>
+          </div>
         </div>
         <div id="boardContent"></div>
       </section>
       <div id="workspace">
-        <section id="ask" aria-label="Register assistant">
+        <section class="inbox" aria-label="Documents for review">
+          <div>
+            <small>Outlook · Sample inbox</small>
+            <h2 id="inboxTitle"></h2>
+            <p id="inboxHint"></p>
+          </div>
+          <div class="controls">
+            <button class="primary" id="inboxOpen">Review documents</button
+            ><button id="findToggle" aria-expanded="false" aria-controls="ask">Find an answer</button>
+          </div>
+        </section>
+        <section hidden id="ask" aria-label="Search the register">
           <form id="questionForm">
-            <label for="question">Ask a question</label>
+            <label for="question">Find an answer</label>
             <div class="inputrow">
               <input
                 id="question"
                 maxlength="240"
                 autocomplete="off"
                 required
-                placeholder="Type your question here"
-              /><button class="primary">Ask</button>
+                placeholder="e.g. Who needs a renewal?"
+              /><button class="primary">Find</button>
             </div>
           </form>
           <div id="questions"></div>
@@ -58,7 +70,7 @@
           <div class="panel records">
             <div class="bar">
               <h2>Student register</h2>
-              <button id="csv">Download list</button>
+              <button id="csv">Excel (CSV)</button>
             </div>
             <p id="matchInfo" hidden>
               Showing the answer’s students. <button data-filter="all">Clear results</button>
@@ -116,9 +128,11 @@
       <div id="body"></div>
     </dialog>
     <script src="register.js"></script>
+    <script src="assets/fflate.js"></script>
+    <script src="office.js"></script>
     <script src="board.js"></script>
     <script src="selection.js"></script>
-    <script src="assistant.js"></script>
+    <script src="lookup.js"></script>
     <script src="dashboard.js"></script>
   </body>
 </html>
