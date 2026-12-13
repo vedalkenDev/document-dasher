@@ -1,48 +1,124 @@
 <!doctype html>
 <html lang="en-ZA">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bursary dashboard · Document Dasher</title>
-<link rel="stylesheet" href="dashboard.css">
-</head>
-<body>
-<header><div class="wrap bar">
-  <strong><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><path fill="#ffba4a" d="M2 6h12l5 5h15v20H2z"/><path d="m10 21 5 5 11-12" fill="none" stroke="#15203c" stroke-width="3"/></svg>Document Dasher</strong>
-  <a href="index.html#dashboard" id="back">← Back to slides</a>
-</div></header>
-<main class="wrap">
-  <div class="bar title">
-    <div><small>15 March 2026　/　Fictional data</small><h1>Bursary <em>dashboard</em></h1></div>
-    <div class="controls"><a class="jump" href="#ask">✦ Ask</a><button id="log">Activity <span id="changes">0</span></button><button id="reset">Reset demo</button></div>
-  </div>
-  <div id="areas" class="controls" aria-label="Home area"></div>
-  <div id="metrics"></div>
-  <div class="layout">
-    <div class="panel records">
-      <div class="bar"><h2>Student register</h2><button id="csv">↓ Export CSV</button></div>
-      <div class="controls filters">
-        <input id="search" type="search" aria-label="Search students" placeholder="Search by name, ID or college">
-        <select id="status" aria-label="Case status">
-          <option value="all">All students</option><option value="open">Needs follow-up</option>
-          <option value="payment">Overdue payment</option><option value="document">Missing document</option><option value="renewal">Renewal due</option><option value="clear">Up to date</option>
-        </select>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Iqraa Trust case study · Document Dasher</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="shared.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <strong class="brand"><img src="assets/mark.svg" alt="" />Document Dasher</strong>
+        <a href="index.html#dashboard" id="back">Back to slides</a>
       </div>
-      <div class="student headings"><span>Student</span><span>Home area</span><span>Award</span><span>Status</span></div>
-      <div id="list"></div>
-      <div class="bar pager"><span id="range" aria-live="polite"></span><div class="controls"><button id="prev" aria-label="Previous page">←</button><button id="next" aria-label="Next page">→</button></div></div>
-    </div>
-    <aside>
-      <div class="panel ask" id="ask"><small>✦　Guided questions</small><h2>Ask Document Dasher</h2>
-        <p>Pick a question to see an answer from the demo records.</p>
-        <div id="questions"></div>
+    </header>
+    <main class="wrap">
+      <div class="bar title">
+        <div>
+          <small>Iqraa Trust case study · Durban · 15 March 2026</small>
+          <h1 id="pageTitle">Bursary dashboard</h1>
+        </div>
+        <nav class="controls" aria-label="Report view">
+          <button id="staffTab" aria-pressed="true">Staff register</button
+          ><button id="boardTab" aria-pressed="false">Board report</button>
+        </nav>
       </div>
-      <div class="panel"><small>Annual budget · All areas</small><h2 id="left"></h2><div id="budget"></div></div>
-    </aside>
-  </div>
-  <p class="foot">Practice only. Changes stay in this tab until you reset or close it. No payments or messages are sent.</p>
-</main>
-<dialog aria-labelledby="title"><div class="bar"><small id="kind"></small><button id="close" aria-label="Close">×</button></div><h2 id="title"></h2><div id="body"></div></dialog>
-<script src="register.js"></script>
-<script src="dashboard.js"></script>
-</body></html>
+      <p class="notice">
+        Independent demonstration. All records, budgets and approval rules are fictional.
+      </p>
+      <section id="board" hidden>
+        <div class="bar">
+          <b>All areas · 2026 financial year</b><button id="print">Print report</button>
+        </div>
+        <div id="boardContent"></div>
+      </section>
+      <div id="workspace">
+        <section id="ask" aria-label="Register assistant">
+          <form id="questionForm">
+            <label for="question">Ask a question</label>
+            <div class="inputrow">
+              <input
+                id="question"
+                maxlength="240"
+                autocomplete="off"
+                required
+                placeholder="Type your question here"
+              /><button class="primary">Ask</button>
+            </div>
+          </form>
+          <div id="questions"></div>
+          <div id="reply" aria-live="polite"></div>
+        </section>
+        <div id="areas" class="controls" aria-label="Home area"></div>
+        <div id="metrics"></div>
+        <div class="layout">
+          <div class="panel records">
+            <div class="bar">
+              <h2>Student register</h2>
+              <button id="csv">Download list</button>
+            </div>
+            <p id="matchInfo" hidden>
+              Showing the answer’s students. <button data-filter="all">Clear results</button>
+            </p>
+            <div class="controls filters">
+              <input
+                id="search"
+                type="search"
+                aria-label="Search students"
+                placeholder="Search by name, ID or college"
+              />
+              <select id="status" aria-label="Case status">
+                <option value="all">All students</option>
+                <option value="open">Needs follow-up</option>
+                <option value="payment">Overdue payment</option>
+                <option value="document">Missing document</option>
+                <option value="renewal">Renewal due</option>
+                <option value="clear">Up to date</option>
+              </select>
+            </div>
+            <div class="student headings">
+              <span>Student</span><span>Home area</span><span>Award</span><span>Status</span>
+            </div>
+            <div id="list"></div>
+            <div class="bar pager">
+              <span id="range" aria-live="polite"></span>
+              <div class="controls">
+                <button id="prev" aria-label="Previous page">←</button
+                ><button id="next" aria-label="Next page">→</button>
+              </div>
+            </div>
+          </div>
+          <aside>
+            <div class="panel" id="nextCase"></div>
+            <div class="panel">
+              <small>Annual budget for all areas</small>
+              <h2 id="left"></h2>
+              <div id="budget"></div>
+            </div>
+          </aside>
+        </div>
+        <div class="controls" id="tools">
+          <button id="log">Changes <span id="changes">0</span></button
+          ><button id="reset">Reset demo</button>
+        </div>
+        <p class="foot">
+          Questions stay in your browser. Practice changes last until you reset or close this tab. No
+          money moves.
+        </p>
+      </div>
+    </main>
+    <dialog aria-labelledby="title">
+      <div class="bar"><small id="kind"></small><button id="close" aria-label="Close">×</button></div>
+      <h2 id="title"></h2>
+      <div id="body"></div>
+    </dialog>
+    <script src="register.js"></script>
+    <script src="board.js"></script>
+    <script src="selection.js"></script>
+    <script src="assistant.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+@font-face {
+  font-family: Manrope;
+  src: url(assets/body.woff2);
+  font-weight: 200 800;
+}
+@font-face {
+  font-family: Source;
+  src: url(assets/serif.woff2);
+  font-weight: 200 900;
+}
+:root {
+  --ink: #192e29;
+  --green: #164b40;
+  --line: #d4dad1;
+  --soft: #e9f0e9;
+  --paper: #f9f8f3;
+  --muted: #536860;
+  --rust: #9b4220;
+  --serif: Source, Georgia, serif;
+  --blue: var(--green);
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Manrope, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+}
+a {
+  color: var(--green);
+  font-weight: 750;
+  text-underline-offset: 4px;
+}
+button,
+a,
+input,
+select {
+  touch-action: manipulation;
+}
+button,
+select {
+  cursor: pointer;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #bdc8bf;
+  border-radius: 5px;
+  padding: 0.62em 1em;
+}
+button,
+select {
+  font-weight: 700;
+}
+button:enabled:hover,
+a:hover {
+  color: var(--green);
+  background: var(--soft);
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.38;
+}
+:focus-visible {
+  outline: 3px solid #c77523;
+  outline-offset: 3px;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  letter-spacing: -0.05em;
+  font-weight: 800;
+  font-size: 1.14em;
+  white-space: nowrap;
+}
+.brand img {
+  width: 1.85em;
+}
+h1,
+h2,
+h3,
+p,
+body {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font: 520 2em/1.09 var(--serif);
+  letter-spacing: -0.043em;
+  text-wrap: balance;
+}
+.primary,
+button[aria-pressed='true'] {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+.primary {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 5px;
+  padding: 0.82em 1.25em;
+}
+.primary:hover,
+.primary:enabled:hover,
+button[aria-pressed='true']:enabled:hover {
+  background: #0d382f;
+  color: white;
+}
+dialog {
+  color: inherit;
+  background: #fffefa;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 80px #10251d33;
+  border-radius: 9px;
+  max-height: 90svh;
+}
+dialog::backdrop {
+  background: #0b201c70;
+}
