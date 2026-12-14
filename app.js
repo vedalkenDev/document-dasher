@@ -208,6 +208,12 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if (dialog.open || e.altKey || e.metaKey || e.ctrlKey) return;
+  if (e.key === ' ') {
+    if (e.target.isContentEditable || e.target.closest('input, textarea, select')) return;
+    e.preventDefault();
+    if (!e.repeat) go(current + (e.shiftKey ? -1 : 1));
+    return;
+  }
   if (e.key === 'ArrowRight') go(current + 1);
   if (e.key === 'ArrowLeft') go(current - 1);
   if (e.key === 'Home') go(0);
