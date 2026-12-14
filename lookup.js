@@ -2,13 +2,13 @@ function answerRegister(question, students, area, cases, hint) {
   const q = question.toLowerCase().replace(/[’']/g, '').replace(/[-‐‑]/g, ' ');
   const selected = selectStudents(question, students, area);
   let { rows, scope, person } = selected;
-  const reply = (text, source = 'Bursary register', matches = rows) => ({
+  const reply = (text, source = 'Loan register', matches = rows) => ({
     text,
     source: source + ' · ' + scope,
     ids: matches.map((r) => r.id),
   });
   const unknown = (
-    text = 'I can’t answer that from these records. Try asking about a student, payments, documents, renewals or funding.',
+    text = 'I can’t answer that from these records. Try asking about a student, payments, documents, annual reviews or funding.',
   ) => ({ text, source: 'Fictional register · 15 March 2026', ids: [] });
   if (
     /\b(joined|tvet|final year|young women|female|male|girls|boys|disabled|disabilities|waiting list|first in|provinces|allowance|this week|landlords?|semester|twice|proof of payment|id copy|acceptance letter|blurry|motivation|age|race|signed their|historical|last updated|applicants?|applications?|duplicates?|rejected|opened|passwords?|failed|last week|graduation|retention|drop out|scholarship eligibility)\b/.test(
@@ -60,7 +60,7 @@ function answerRegister(question, students, area, cases, hint) {
         .join(' / '),
     );
   }
-  if (/renew|expir|review date/.test(q)) intent = 'renewal';
+  if (/renew|reappl|expir|review date|need review/.test(q)) intent = 'renewal';
   else if (
     /document|paperwork|forms?\b|latest results|registration|results statement|latest results|files? (missing|incomplete)/.test(
       q,
@@ -73,9 +73,7 @@ function answerRegister(question, students, area, cases, hint) {
     )
   )
     intent = 'payment';
-  else if (
-    /follow up|attention|open cases|outstanding issues|need help|action required|unresolved/.test(q)
-  )
+  else if (/follow up|attention|open cases|outstanding issues|need help|action required|unresolved/.test(q))
     intent = 'followup';
   else if (/up to date|complete file|cleared|no issues/.test(q)) intent = 'clear';
   else if (
@@ -93,7 +91,7 @@ function answerRegister(question, students, area, cases, hint) {
   )
     intent = 'budget';
   else if (
-    /(how much|total|average|largest|highest|smallest|lowest|value|amount).*(awards?|committed|allocated|bursar|funding|sponsor)|award amount|funding by area/.test(
+    /(how much|total|average|largest|highest|smallest|lowest|value|amount).*(loans?|awards?|committed|allocated|bursar|funding|sponsor)|award amount|funding by area/.test(
       q,
     )
   )
@@ -103,29 +101,29 @@ function answerRegister(question, students, area, cases, hint) {
     intent = 'coverage';
   else if (
     /\b(how many|list|show|which|who|count|number of)\b/.test(q) &&
-    /student|sponsor|support|funded|bursar|beneficiar|recipient|enrolled|studying|study/.test(q)
+    /student|loan|sponsor|support|funded|bursar|beneficiar|recipient|enrolled|studying|study/.test(q)
   )
     intent = 'coverage';
   else if (comparison || /^(umlazi|chatsworth|phoenix|durban)\??$/.test(q)) intent = 'coverage';
   if (intent === 'budget') {
     if (person)
-      return unknown('There is one programme budget. Ask for this student’s award or unpaid balance.');
+      return unknown('There is one programme budget. Ask for this student’s loan limit or unpaid balance.');
     return {
       text:
         cash(bursaryLimit - allAwarded) +
-        ' is available for new awards. Signed awards account for ' +
+        ' is available for new loans. Approved loans account for ' +
         cash(allAwarded) +
         ' of the R1 200 000 budget. There are no separate area budgets.',
-      source: 'Annual budget and signed awards · All areas',
+      source: 'Annual budget and approved loans · All areas',
       ids: [],
     };
   }
   const statuses = {
-    payment: ['overdue payment', 'Payment log'],
+    payment: ['overdue invoice', 'Payment log'],
     document: ['missing document', 'Document checklist'],
-    renewal: ['renewal review', 'Award letters'],
+    renewal: ['annual review', 'Loan files'],
     followup: ['open case', 'Follow-up register'],
-    clear: ['up-to-date file', 'Bursary register'],
+    clear: ['up-to-date file', 'Loan register'],
   };
   if (Object.hasOwn(statuses, intent)) {
     const [title, source] = statuses[intent];
@@ -162,7 +160,7 @@ function answerRegister(question, students, area, cases, hint) {
               : ' The register shows R8 500 instead of R5 800.'
             : '')
         : r.status === 'clear'
-          ? ' No follow-up is due.'
+          ? ' No file check is due.'
           : ' Check ' + cases[r.id].item + '.';
     return reply(
       r.name +
@@ -174,9 +172,9 @@ function answerRegister(question, students, area, cases, hint) {
         r.institution +
         ', year ' +
         r.year +
-        '. Award ' +
+        '. Loan limit ' +
         cash(r.award) +
-        ', paid ' +
+        ', advanced ' +
         cash(r.paid) +
         '.' +
         extra,
@@ -186,16 +184,14 @@ function answerRegister(question, students, area, cases, hint) {
   const value = (r) => (intent === 'balance' ? r.award - r.paid : r[intent]);
   const financial = ['award', 'paid', 'balance'].includes(intent);
   if (!financial && intent !== 'coverage' && !Object.hasOwn(statuses, intent)) return unknown();
-  const metric = { award: 'awarded', paid: 'paid to date', balance: 'still committed' }[intent];
+  const metric = { award: 'approved', paid: 'advanced to date', balance: 'still committed' }[intent];
   const summary = (list) =>
     financial
       ? cash(list.reduce((n, r) => n + value(r), 0) / (/average|mean/.test(q) ? list.length : 1)) +
         ' ' +
         metric
       : count(list.length);
-  const source = financial
-    ? 'Award register and payment log'
-    : statuses[intent]?.[1] || 'Bursary register';
+  const source = financial ? 'Loan register and payment log' : statuses[intent]?.[1] || 'Loan register';
   if (comparison) {
     const key = /by (course|college|institution)/.test(q)
       ? q.includes('course')
@@ -228,4 +224,41 @@ function answerRegister(question, students, area, cases, hint) {
     );
   }
   return reply(count(rows.length) + '. ' + names(rows) + '.');
+}
+
+function isRepaymentQuestion(question) {
+  return /repay|repaid|arrears|instal+ment|paid back|loan balance|owe (us|the trust)/i.test(question);
+}
+
+function repaymentAnswer(question) {
+  if (!isRepaymentQuestion(question)) return;
+  const q = question.toLowerCase();
+  if (/actual|official|real |eligib|credit|bank details/.test(q))
+    return {
+      text: 'Only fictional repayment records are available.',
+      source: 'Practice agreements',
+      ids: [],
+    };
+  const { rows, scope, error } = selectStudents(question, records(), area);
+  const source = 'Loan repayments · ' + (scope || 'Practice agreements');
+  if (error) return { text: error, source, ids: [] };
+  const ids = new Set(rows.map((r) => r.id));
+  let selected = loans.ledger().filter((r) => ids.has(r.id));
+  if (/arrears|overdue|missed|late|behind/.test(q)) selected = selected.filter((r) => r.due);
+  if (/while studying|during stud/.test(q)) selected = selected.filter((r) => r.studyingPayments);
+  if (/after stud|after graduat/.test(q)) selected = selected.filter((r) => !r.studyingPayments);
+  const text = selected.length
+    ? (selected.length === 1 ? selected[0].name : selected.length + ' loans') +
+      ' · ' +
+      money(sum(selected, 'repaid')) +
+      ' repaid. Of the ' +
+      money(sum(selected, 'balance')) +
+      ' remaining, ' +
+      money(sum(selected, 'due')) +
+      ' is overdue.' +
+      (selected.length === 1
+        ? ' Repayments start ' + (selected[0].studyingPayments ? 'during study.' : 'after study.')
+        : '')
+    : 'No loans match this request.';
+  return { text, source, ids: selected.map((r) => r.id) };
 }

@@ -16,7 +16,7 @@
       data-width="1920"
       data-height="1080"
       data-start="0"
-      data-duration="88"
+      data-duration="104"
     >
       <header>
         <b class="brand"><img src="assets/mark.svg" alt="" />Document Dasher</b>
@@ -28,42 +28,75 @@
         data-start="0"
         data-duration="8"
         data-track-index="0"
-        aria-label="Bursaries"
+        aria-label="Student loans"
       >
         <article>
           <div class="hero">
             <div>
-              <div class="label">Iqraa Trust case study · Durban</div>
+              <div class="label">Iqraa Trust · Student loans · Durban</div>
               <h1>Document<br /><em>Dasher</em></h1>
               <p>
-                Busisiwe’s results arrived in Outlook this morning. She’s still on the list of students
-                to call.
+                How do you keep track of a student loan from the first application to the last repayment?
               </p>
               <div class="actions">
-                <button class="primary" data-go="1">Open Outlook</button
+                <button class="primary" data-go="1">Follow a loan</button
                 ><a class="launch" href="dashboard.html">Open dashboard</a>
               </div>
             </div>
             <img
               src="assets/folder.svg"
-              alt="A folder of bursary records with a student file and a check mark"
+              alt="A folder of loan records with a student file and a check mark"
             />
+          </div>
+        </article>
+      </section>
+      <section
+        class="clip"
+        id="apply"
+        data-start="8"
+        data-duration="8"
+        data-track-index="0"
+        aria-label="Applications"
+      >
+        <article>
+          <div class="label">Iqraa Trust · Interest-free student loans</div>
+          <h2>What goes into <em>an application?</em></h2>
+          <div class="split">
+            <div class="paper">
+              <h3>First application</h3>
+              <p>
+                The signed form and supporting papers arrive by post or by hand. Staff check entry
+                requirements, results, affordability and guarantors.
+              </p>
+            </div>
+            <div class="paper">
+              <h3>Returning student</h3>
+              <p>
+                Students reapply each year. Funding for one year doesn’t guarantee the next. Who reviews a
+                returning student’s file?
+              </p>
+            </div>
+          </div>
+          <div class="officeAction">
+            <span>We’ll try one possible office routine. Where does yours differ?</span>
+            <a class="launch" href="dashboard.html#applications">Review applications</a>
+            <button class="primary" data-go="2">Open Outlook</button>
           </div>
         </article>
       </section>
       <section
         class="clip officeScene"
         id="workflow"
-        data-start="8"
+        data-start="16"
         data-duration="8"
         data-track-index="0"
         aria-label="Outlook"
       >
         <article>
-          <div class="label">Chatsworth · 15 March 2026</div>
+          <div class="label">Existing loan · Sample follow-up · 15 March 2026</div>
           <h2>Busisiwe’s results <em>have arrived.</em></h2>
           <div class="office outlook">
-            <div class="appBar"><b>Outlook</b> Bursary Office</div>
+            <div class="appBar"><b>Outlook</b> Student Funding</div>
             <div class="mailLayout">
               <div class="mailList">
                 <strong>Inbox</strong>
@@ -74,10 +107,13 @@
               <div class="readingPane">
                 <strong>CH-007 - Results statement</strong>
                 <div class="sender"><b>College Records</b><time>09:00</time></div>
-                <div class="recipient">To: Bursary Office</div>
+                <div class="recipient">To: Student Funding</div>
                 <div class="attachment">
                   <b>TXT</b>
-                  <div>CH-007.txt<div class="recipient">Busisiwe Sithole · Marula Bay College · 2026</div></div>
+                  <div>
+                    CH-007.txt
+                    <div class="recipient">Busisiwe Sithole · Marula Bay College · 2026</div>
+                  </div>
                 </div>
                 Please find the requested document attached.
               </div>
@@ -85,56 +121,56 @@
           </div>
           <div class="officeAction">
             <span>Save the results in Busisiwe Sithole’s folder, CH-007.</span>
-            <button class="primary" data-go="2">Save attachment</button>
+            <button class="primary" data-go="3">Save attachment</button>
           </div>
         </article>
       </section>
       <section
         class="clip officeScene"
         id="excel"
-        data-start="16"
+        data-start="24"
         data-duration="8"
         data-track-index="0"
         aria-label="Excel"
       >
         <article>
-          <div class="label">Chatsworth · CH-007.txt saved</div>
+          <div class="label">Example register · CH-007.txt saved</div>
           <h2>Excel still says <em>outstanding.</em></h2>
           <div class="office workbook"></div>
           <div class="officeAction">
             <span>Update Busisiwe’s results in cell C8.</span>
-            <button class="primary" data-go="3">Mark received</button>
+            <button class="primary" data-go="4">Mark received</button>
           </div>
         </article>
       </section>
       <section
         class="clip officeScene"
         id="updated"
-        data-start="24"
+        data-start="32"
         data-duration="8"
         data-track-index="0"
         aria-label="Call list"
       >
         <article>
-          <div class="label">Chatsworth · CH-007 · Results received</div>
+          <div class="label">Example call list · CH-007 · Results received</div>
           <h2>She’s still on <em>the call list.</em></h2>
           <div class="office workbook"></div>
           <div class="officeAction">
             <span>Someone still has to take her off the list. How does Document Dasher handle it?</span>
-            <button class="primary" data-go="4">View the register</button>
+            <button class="primary" data-go="5">View the register</button>
           </div>
         </article>
       </section>
       <section
         class="clip"
         id="slide1"
-        data-start="32"
+        data-start="40"
         data-duration="8"
         data-track-index="0"
         aria-label="Dashboard"
       >
         <article>
-          <div class="label">15 March 2026</div>
+          <div class="label">Sample loan register · 15 March 2026</div>
           <h2>Which files <em>need attention?</em></h2>
           <div class="launchrow">
             <div id="areas" class="tabs"></div>
@@ -145,15 +181,13 @@
             <div class="row"><strong id="queue"></strong><small>Reason</small></div>
             <div id="cases"></div>
           </div>
-          <p class="hint">
-            Select Chatsworth to find Busisiwe’s file, or All areas to see the full list.
-          </p>
+          <p class="hint">Select Chatsworth to find Busisiwe’s file, or All areas to see the full list.</p>
         </article>
       </section>
       <section
         class="clip"
         id="slide2"
-        data-start="40"
+        data-start="48"
         data-duration="8"
         data-track-index="0"
         aria-label="Sources"
@@ -164,7 +198,7 @@
           <div class="split">
             <div>
               <p>Lwazi’s tuition is overdue. His entry in Excel doesn’t match the college invoice.</p>
-              <p>Use his student number to check the signed award and the invoice.</p>
+              <p>Use his student number to check the loan agreement and the invoice.</p>
               <div id="sources"></div>
             </div>
             <div class="paper proof" id="proof" aria-live="polite"></div>
@@ -174,7 +208,7 @@
       <section
         class="clip"
         id="slide3"
-        data-start="48"
+        data-start="56"
         data-duration="8"
         data-track-index="0"
         aria-label="Correction"
@@ -184,12 +218,9 @@
           <h2>Which amount <em>belongs in Excel?</em></h2>
           <div class="split">
             <div>
+              <p>The register says <b>R8 500</b>. The loan agreement and invoice both say <b>R5 800</b>.</p>
               <p>
-                The register says <b>R8 500</b>. The signed award and invoice both say <b>R5 800</b>.
-              </p>
-              <p>
-                The 5 and the 8 are the wrong way round. That puts the entry R2 700 over the agreed
-                amount.
+                The 5 and the 8 are the wrong way round. That puts the entry R2 700 over the agreed amount.
               </p>
             </div>
             <div class="paper proof">
@@ -203,7 +234,7 @@
       <section
         class="clip"
         id="slide4"
-        data-start="56"
+        data-start="64"
         data-duration="8"
         data-track-index="0"
         aria-label="Questions"
@@ -222,37 +253,70 @@
       </section>
       <section
         class="clip"
+        id="repay"
+        data-start="72"
+        data-duration="8"
+        data-track-index="0"
+        aria-label="Repayments"
+      >
+        <article>
+          <div class="label">Interest-free loans · Example agreement</div>
+          <h2>When does <em>repayment start?</em></h2>
+          <div class="split">
+            <div class="paper">
+              <h3>During study</h3>
+              <p>
+                Employed part-time students repay while studying. Other students may also start straight
+                away, depending on affordability.
+              </p>
+            </div>
+            <div class="paper">
+              <h3>After study</h3>
+              <p>
+                Where the agreement allows it, repayments start when studies end. Until then, the balance is
+                outstanding but nothing is late.
+              </p>
+            </div>
+          </div>
+          <div class="officeAction">
+            <span>Lerato’s March instalment is R375. Has it reached the bank?</span>
+            <a class="launch primary" href="dashboard.html#repayments">Check repayments</a>
+          </div>
+        </article>
+      </section>
+      <section
+        class="clip"
         id="slide5"
-        data-start="64"
+        data-start="80"
         data-duration="8"
         data-track-index="0"
         aria-label="Time and errors"
       >
         <article>
-          <div class="label">Monthly report · Example targets</div>
+          <div class="label">Pilot · A test for your team</div>
           <h2>Would this <em>save us time?</em></h2>
           <div class="split">
             <div class="paper">
               <b>Time to prepare the report</b>
-              <h3>8 hours to <em>2 hours</em></h3>
-              <p>That would save six hours a month, including the time it takes to check the figures.</p>
+              <h3>Minutes <em>saved</em></h3>
+              <p>Time the same report both ways. Include the time someone spends checking the figures.</p>
             </div>
             <div class="paper">
               <b>Errors corrected</b>
-              <h3>60% to <em>90%</em></h3>
-              <p>If the report contains 20 errors, the aim is to correct 18 instead of 12.</p>
+              <h3>Errors <em>fixed</em></h3>
+              <p>
+                Put known mistakes in a copy. Count how many each method fixes and how many new errors it
+                introduces.
+              </p>
             </div>
           </div>
-          <p class="hint">
-            These are targets. To test them, prepare the same report both ways and check the results
-            against the original files.
-          </p>
+          <p class="hint">Which report would you choose for the test?</p>
         </article>
       </section>
       <section
         class="clip"
         id="slide6"
-        data-start="72"
+        data-start="88"
         data-duration="8"
         data-track-index="0"
         aria-label="Board and privacy"
@@ -270,20 +334,21 @@
             <div>
               <b>Office costs</b>
               <p>
-                We expect to spend R1 000 less on systems and reporting. That leaves a projected
-                shortfall of R3 500.
+                We expect to spend R1 000 less on systems and reporting. That leaves a projected shortfall
+                of R3 500.
               </p>
             </div>
             <div>
-              <b>Board decision</b>
+              <b>For discussion</b>
               <p>
-                Ask for a revised travel plan. The R120 000 still available for bursaries is set aside
+                Ask for a revised travel plan. The R120 000 still available for student loans is set aside
                 for students.
               </p>
             </div>
           </div>
           <p class="hint">
-            The board gets totals. Student names, documents and bank details stay out of the report.
+            This sample report shows totals. Student names, documents and bank details stay out of the
+            report.
           </p>
           <a class="launch" href="dashboard.html#board">Open the board report</a>
         </article>
@@ -291,7 +356,7 @@
       <section
         class="clip"
         id="slide7"
-        data-start="80"
+        data-start="96"
         data-duration="8"
         data-track-index="0"
         aria-label="Filing"
@@ -325,7 +390,7 @@
               </dl>
 
               <p>Check the new totals in the Excel download or the Word report.</p>
-              <button data-go="4">Back to the register</button>
+              <button data-go="5">Back to the register</button>
             </div>
           </div>
         </article>

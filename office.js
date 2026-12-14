@@ -22,13 +22,13 @@ function downloadWord() {
   );
   const body =
     paragraph('IQRAA TRUST CASE STUDY     /     DURBAN     /     15 MARCH 2026', 18, true) +
-    paragraph('Bursary board report', 38, true) +
+    paragraph('Student loan report', 38, true) +
     paragraph('Fictional example for discussion. These are not Iqraa Trust’s records or policies.', 19) +
     paragraph(titles[0], 25, true) +
     [...report.querySelectorAll('.decision p')].map((el) => paragraph(el.textContent, 20)).join('') +
     table(
       [
-        ['Bursary commitments', 'Amount', 'Open cases', 'Count or amount'],
+        ['Loan commitments', 'Amount', 'Open cases', 'Count or amount'],
         ...figures[0].map((row, i) => [...row, ...figures[1][i]]),
       ],
       [2850, 1750, 2600, 2450],

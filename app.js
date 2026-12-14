@@ -9,20 +9,22 @@ const neighbours = register.filter(({ id }) => ['CH-005', 'CH-006', 'CH-007', 'C
 for (const sheet of document.querySelectorAll('.workbook')) {
   const results = sheet.closest('#updated') ? 'Received' : 'Outstanding';
   sheet.innerHTML = `
-    <div class="appBar"><b>Excel</b> Bursary register.xlsx</div>
+    <div class="appBar"><b>Excel</b> Loan register.xlsx</div>
     <div class="formula"><b>C8</b><i>fx</i>${results}</div>
-    <table aria-label="Chatsworth bursary register">
+    <table aria-label="Chatsworth loan register">
       <thead>
         <tr><th></th><th>A</th><th>B</th><th class="axis">C</th></tr>
         <tr><th>1</th><th>Student ID</th><th>Name</th><th>Results</th></tr>
       </thead>
-      <tbody>${neighbours.map(({ id, name }) => {
-        const selected = id === 'CH-007';
-        return `<tr class="${selected ? 'studentRow' : ''}">
+      <tbody>${neighbours
+        .map(({ id, name }) => {
+          const selected = id === 'CH-007';
+          return `<tr class="${selected ? 'studentRow' : ''}">
           <th>${Number(id.slice(3)) + 1}</th><td>${id}</td><td>${name}</td>
           <td>${selected ? results : 'Received'}</td>
         </tr>`;
-      }).join('')}</tbody>
+        })
+        .join('')}</tbody>
     </table>
     <div class="sheetTabs"><b>Chatsworth</b> Umlazi　 Phoenix</div>
     <div class="callList"><b>Call list.xlsx</b><span>CH-007 · Busisiwe Sithole</span><strong>Call due</strong></div>`;
@@ -31,19 +33,19 @@ const areas = [
   {
     name: 'Umlazi',
     files: [
-      ['UM-014', 'Overdue tuition', 'Compare the invoice and award before releasing funds.'],
+      ['UM-014', 'Overdue tuition', 'Compare the invoice and loan agreement before releasing funds.'],
       [
         'UM-021',
         'Registration to check',
         'Itumeleng’s proof of registration is in the inbox. Check it before sending a reminder.',
       ],
-      ['UM-008', 'Renewal due 28 March', 'Check the latest results before the renewal meeting.'],
+      ['UM-008', 'Review due 28 March', 'Check the latest results before the annual review.'],
     ],
   },
   {
     name: 'Chatsworth',
     files: [
-      ['CH-003', 'Accommodation overdue', 'Confirm the accommodation invoice with finance.'],
+      ['CH-003', 'Accommodation invoice overdue', 'Confirm the accommodation invoice with finance.'],
       [
         'CH-007',
         'Results to check',
@@ -53,7 +55,7 @@ const areas = [
   },
   {
     name: 'Phoenix',
-    files: [['PH-011', 'Renewal due 31 March', 'Confirm next term’s fees with the institution.']],
+    files: [['PH-011', 'Review due 31 March', 'Confirm next term’s fees with the institution.']],
   },
 ];
 const all = { name: 'All areas', files: areas.flatMap((a) => a.files) };
@@ -63,12 +65,12 @@ for (const area of areas) {
 }
 const sources = [
   [
-    'Bursary register',
+    'Loan register',
     'R8 500',
     'March spreadsheet · Row 14',
     'This is the amount in Excel. Payment was due on 10 March.',
   ],
-  ['Signed award', 'R5 800', 'Award letter · Page 2', 'This is the amount approved for March tuition.'],
+  ['Loan agreement', 'R5 800', 'Loan agreement · Page 2', 'This is the amount approved for March tuition.'],
   [
     'College invoice',
     'R5 800',
@@ -83,7 +85,7 @@ const answers = {
     'March register · Home area',
   ],
   Payments: [
-    'R10 000 overdue',
+    'R10 000 in overdue invoices',
     'R5 800 for Lwazi’s tuition and R4 200 for Tumelo’s accommodation. Finance needs to check both invoices.',
     'Payment log · Due before 15 March',
   ],
@@ -92,19 +94,19 @@ const answers = {
     'Itumeleng’s proof of registration and Busisiwe’s results are in the inbox. Both still need checking.',
     'Document checklist · Missing items',
   ],
-  Renewals: [
-    '2 renewals',
-    'Review Tshepo’s bursary by 28 March and Samkelo’s by 31 March.',
-    'Award letters · Review dates',
+  Reapplications: [
+    '2 reviews',
+    'Review Tshepo’s loan by 28 March and Samkelo’s by 31 March.',
+    'Loan files · Review dates',
   ],
   Budget: [
     'R120 000 left',
-    'Of the R1 200 000 bursary budget, R1 080 000 is already promised to students.',
+    'Of the R1 200 000 loan budget, R1 080 000 is already promised to students.',
     'Budget sheet · Uncommitted funds',
   ],
 };
 const groups = Object.groupBy(window.questions, (q) => q.topic);
-const topics = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length);
+const topics = [...Object.keys(answers), ...Object.keys(groups).filter((t) => !(t in answers))];
 function showArea(index) {
   const area = areas[index];
   $('#explore').href = 'dashboard.html?area=' + encodeURIComponent(area.name);
@@ -112,7 +114,7 @@ function showArea(index) {
     .map((a, i) => `<button data-area="${i}" aria-pressed="${i === index}">${a.name}</button>`)
     .join('');
   $('#stats').innerHTML = [
-    [area.count, 'Sponsored students'],
+    [area.count, 'Students funded'],
     [area.files.length, 'Need follow-up'],
     [area.count - area.files.length, 'Up to date'],
   ]
@@ -156,9 +158,7 @@ $('#library').onclick = () => {
   );
   const select = $('select');
   select.onchange = () => {
-    $('ol').innerHTML = (groups[select.value] || questions)
-      .map((q) => `<li>${q.question}</li>`)
-      .join('');
+    $('ol').innerHTML = (groups[select.value] || questions).map((q) => `<li>${q.question}</li>`).join('');
   };
   select.onchange();
 };
@@ -211,7 +211,7 @@ document.addEventListener('click', (event) => {
 
   const frame = document.createElement('iframe');
   frame.name = 'dasher-presentation';
-  frame.title = 'Bursary dashboard';
+  frame.title = 'Student loans';
   frame.src = link.href;
   frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--paper)';
   const scroll = window.scrollY;
@@ -300,7 +300,7 @@ document.addEventListener('click', (e) => {
     const [id, task, note] = all.files.find((f) => f[0] === d.file);
     openPanel(
       id + ' · ' + task,
-      `<p>${note}</p>${id === 'UM-014' ? '<button class="primary" data-go="5">Check the amounts</button>' : ''}`,
+      `<p>${note}</p>${id === 'UM-014' ? '<button class="primary" data-go="6">Check the amounts</button>' : ''}`,
     );
   }
 });
@@ -331,4 +331,7 @@ if (location.hash === '#dashboard') {
     ),
   );
   go(slides.indexOf($('#slide1')));
+} else {
+  const returnIndex = slides.findIndex((slide) => '#' + slide.id === location.hash);
+  if (returnIndex >= 0) go(returnIndex);
 }

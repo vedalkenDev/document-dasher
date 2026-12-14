@@ -7,19 +7,19 @@ const initial = new URLSearchParams(location.search).get('area');
 let area = areas.includes(initial) ? initial : areas[0];
 const { cases, incoming } = programme;
 const labels = {
-  payment: 'Overdue payment',
+  payment: 'Overdue invoice',
   document: 'Missing document',
-  renewal: 'Renewal due',
-  clear: 'Up to date',
+  renewal: 'Review due',
+  clear: 'File checked',
 };
 const key = 'dasher.durban.v3';
 let historyLog = JSON.parse(sessionStorage.getItem(key) || '[]');
 const actions = {
-  correct: 'Corrected the register to match the signed award',
+  correct: 'Corrected the register to match the loan agreement',
   hold: 'Referred to finance',
   payment: 'Recorded payment',
   document: 'Document verified and filed',
-  renewal: 'Completed renewal review',
+  renewal: 'Completed annual review',
 };
 function records() {
   return register.map((r) => {
@@ -44,7 +44,14 @@ const button = (text, attrs) => `<button ${attrs}>${text}</button>`;
 const badge = (r) => `<span class="badge ${r.status}">${labels[r.status]}</span>`;
 function render() {
   renderInbox();
-  $('back').href = 'index.html?area=' + encodeURIComponent(area) + '#dashboard';
+  const returns = {
+    '#applications': 'apply',
+    '#repayments': 'repay',
+    '#board': 'slide6',
+    '#ask': 'slide4',
+  };
+  $('back').href =
+    'index.html?area=' + encodeURIComponent(area) + '#' + (returns[location.hash] || 'dashboard');
   $('changes').textContent = historyLog.length;
   $('areas').innerHTML = areas
     .map((a) => button(a, `data-area="${a}" aria-pressed="${area === a}"`))
@@ -57,21 +64,21 @@ function render() {
     pending[0];
   const step =
     next?.status === 'payment' && cases[next.id].entry !== cases[next.id].amount && !next.corrected
-      ? 'Compare the invoice with the award letter.'
+      ? 'Compare the invoice with the loan agreement.'
       : {
           payment: 'Check the payment with finance.',
           document: 'Check the missing document.',
-          renewal: 'Review the renewal date.',
+          renewal: 'Check the loan review date.',
         }[next?.status];
   $('nextCase').innerHTML = next
     ? `<h2>${pending.length} to follow up</h2><p>${step}</p>${button('Open ' + next.name + '’s file', `class="primary" data-id="${next.id}"`)}`
-    : '<h2>All caught up</h2><p>No open cases in this area.</p>';
+    : '<h2>File checks complete</h2><p>No pending file checks in this area.</p>';
 
   $('metrics').innerHTML = [
-    ['all', 'Sponsored students'],
-    ['payment', 'Overdue payments'],
+    ['all', 'Students funded'],
+    ['payment', 'Overdue invoices'],
     ['document', 'Missing documents'],
-    ['renewal', 'Renewals due'],
+    ['renewal', 'Reviews due'],
   ]
     .map(([value, label]) =>
       button(
@@ -89,8 +96,8 @@ function render() {
     `<div class="track"><div style="width:${(awards / budget) * 100}%"><div style="width:${(paid / awards) * 100}%"></div></div></div>
     ${facts([
       ['Total budget', money(budget)],
-      ['Signed awards', money(awards)],
-      ['Paid to date', money(paid)],
+      ['Approved loans', money(awards)],
+      ['Advanced to date', money(paid)],
       ['Still committed', money(awards - paid)],
     ])}`;
   if (lastQuestion) displayAnswer();
@@ -152,7 +159,7 @@ function open(kind, title, body) {
 function task(r) {
   const c = cases[r.id];
   if (r.status === 'clear')
-    return '<p>All checks are up to date. Future instalments remain scheduled.</p>';
+    return '<p>No document, invoice or annual review is pending. See Repayments for instalments.</p>';
   const act = (action, text) =>
     button(
       text,
@@ -166,7 +173,7 @@ function task(r) {
       ['Invoice', money(c.amount)],
     ])}`;
     content += mismatch
-      ? `<p>The signed award confirms ${money(c.approved)}. The register differs by ${money(Math.abs(c.entry - c.approved))}.</p>
+      ? `<p>The loan agreement confirms ${money(c.approved)}. The register differs by ${money(Math.abs(c.entry - c.approved))}.</p>
       ${c.approved === c.amount ? act('correct', 'Correct to ' + money(c.approved)) : 'The invoice also differs. Refer it to finance.'}${r.held ? '<p>On hold for finance review.</p>' : act('hold', 'Ask finance to check')}`
       : `<p>${r.corrected ? 'Amount corrected. ' : ''}Record the transfer once finance confirms it. This only updates the register.</p>${act('payment', 'Record ' + money(c.amount) + ' as paid')}`;
   } else if (r.issue === 'document') {
@@ -185,24 +192,29 @@ function task(r) {
       ${act('document', 'Verify and file')} <button data-finish>Leave for later</button>`
       : `<h3>${c.item}</h3><p>Waiting for the student to send this document.</p>`;
   } else {
-    content = `<h3>Review due ${c.item}</h3><p>Check the results and next term’s fees. Completing this review does not grant a new award.</p>${act('renewal', 'Complete review')}`;
+    content = `<h3>Review due ${c.item}</h3><p>Check the results and next term’s fees. Students must reapply each year. This check cannot approve another year.</p>${act('renewal', 'Complete review')}`;
   }
   return `<div class="task">${content}<p>Source · ${c.source}</p></div>`;
 }
 function profile(id) {
+  const loan = loans.ledger().find((row) => row.id === id);
   const r = records().find((s) => s.id === id);
   open(
     r.id + ' / ' + r.area,
     r.name,
     `${badge(r)}<p>${r.institution}<br>${r.course} · Year ${r.year}</p>
     ${facts([
-      ['Annual award', money(r.award)],
-      ['Paid to date', money(r.paid)],
-      ['Committed balance', money(r.award - r.paid)],
+      ['Loan ceiling', money(r.award)],
+      ['Advanced to date', money(r.paid)],
+      ['Still to advance', money(r.award - r.paid)],
+      ['Repaid', money(loan.repaid)],
+      ['Loan balance', money(loan.balance)],
+      ['Overdue instalments', money(loan.due)],
+      ['Repayment starts', loan.studyingPayments ? 'During study' : 'After study'],
     ])}
     ${task(r)}<details class="sources"><summary>Student folder · ${r.area} / ${r.id}</summary>
  ${facts([
-   ['Award letter', money(r.award)],
+   ['Loan agreement', money(r.award)],
    ['Payments in Excel', money(r.paid)],
    [
      'Proof of registration',
@@ -257,6 +269,7 @@ $('findToggle').onclick = () => {
 const prompts = [
   'Who needs attention?',
   'Which payments are overdue?',
+  'How much have students repaid?',
   'Who has missing documents?',
   'How much funding is left?',
 ];
@@ -294,6 +307,7 @@ function semanticIntent(question, id) {
 }
 function displayAnswer() {
   const result =
+    repaymentAnswer(lastQuestion) ||
     governanceAnswer(lastQuestion.toLowerCase(), records()) ||
     answerRegister(lastQuestion, records(), area, cases, lastHint);
   const reply = $('reply');
@@ -311,15 +325,14 @@ function displayAnswer() {
   const controls = document.createElement('div');
   controls.className = 'controls';
   controls.innerHTML =
+    (result.source.startsWith('Loan repayments') ? button('Check repayments', 'data-ledger') : '') +
     (result.source.includes('board report') ? button('Open board report', 'data-report') : '') +
     (result.ids.length ? button('Show students (' + result.ids.length + ')', 'data-results') : '') +
     button('Dismiss', 'data-dismiss');
   if (result.ids.length <= 3)
     for (const id of result.ids) {
       const r = register.find((row) => row.id === id);
-      controls.append(
-        Object.assign(document.createElement('button'), { textContent: 'Open ' + r.name }),
-      );
+      controls.append(Object.assign(document.createElement('button'), { textContent: 'Open ' + r.name }));
       controls.lastChild.dataset.id = id;
     }
   reply.append(controls);
@@ -348,7 +361,10 @@ async function submitQuestion(text) {
   $('question').blur();
   $('ask').scrollIntoView({ block: 'nearest' });
   $('reply').textContent = 'Checking the register…';
-  const hint = prompts.includes(question) ? undefined : await semanticIntent(question, id);
+  const hint =
+    prompts.includes(question) || isRepaymentQuestion(question)
+      ? undefined
+      : await semanticIntent(question, id);
   if (request !== id) return;
   lastQuestion = question;
   lastHint = hint;
@@ -414,8 +430,9 @@ document.addEventListener('click', (e) => {
   }
   if (d.id) profile(d.id);
   if ('finish' in d) modal.close();
+  if ('ledger' in d) showView('repayments');
   if ('report' in d) {
-    viewBoard(true);
+    showView('board');
     window.scrollTo(0, 0);
   }
   if (d.ask !== undefined) submitQuestion(prompts[+d.ask]);
@@ -444,7 +461,7 @@ document.addEventListener('click', (e) => {
       open(
         'Saved in this tab',
         updated.name,
-        `<p>${actions[d.act]}. This file is up to date.</p>${next ? button('Next file · ' + next.name, `class="primary" data-id="${next.id}"`) : ''} <button data-finish>Done</button>`,
+        `<p>${actions[d.act]}. This file check is complete.</p>${next ? button('Next file · ' + next.name, `class="primary" data-id="${next.id}"`) : ''} <button data-finish>Done</button>`,
       );
     } else profile(d.student);
   }
@@ -452,6 +469,7 @@ document.addEventListener('click', (e) => {
     clearAnswer();
     historyLog = [];
     sessionStorage.removeItem(key);
+    loans.reset();
     area = areas[0];
     filter('all');
     modal.close();
@@ -459,7 +477,7 @@ document.addEventListener('click', (e) => {
 });
 $('csv').onclick = () => {
   const rows = [
-    ['ID', 'Name', 'Area', 'Institution', 'Course', 'Year', 'Award ZAR', 'Paid ZAR', 'Status'],
+    ['ID', 'Name', 'Area', 'Institution', 'Course', 'Year', 'Loan ceiling ZAR', 'Advanced ZAR', 'Status'],
     ...filtered.map((r) => [
       r.id,
       r.name,
@@ -477,16 +495,28 @@ $('csv').onclick = () => {
     .join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-  a.download = 'fictional-bursaries.csv';
+  a.download = 'fictional-student loans.csv';
   a.click();
   URL.revokeObjectURL(a.href);
 };
 render();
 
 $('print').onclick = () => window.print();
-$('boardTab').onclick = () => viewBoard(true);
-$('staffTab').onclick = () => viewBoard(false);
-if (location.hash === '#board') viewBoard(true);
+const views = ['staff', 'applications', 'repayments', 'board'];
+function showView(view) {
+  const loanView = view === 'applications' || view === 'repayments';
+  $('board').hidden = view !== 'board';
+  $('workspace').hidden = view !== 'staff';
+  $('loanView').hidden = !loanView;
+  for (const name of views) $(name + 'Tab').setAttribute('aria-pressed', String(view === name));
+  $('pageTitle').textContent = view === 'board' ? 'Board report' : 'Student loans';
+  if (loanView) loans.render(view);
+  if (view === 'board') renderBoard();
+  if (view === 'staff' && lastQuestion) render();
+}
+for (const name of views) $(name + 'Tab').onclick = () => showView(name);
+const startView = location.hash.slice(1);
+if (views.includes(startView)) showView(startView);
 if (location.hash === '#ask') $('findToggle').click();
 
 if (window.parent !== window && window.name === 'dasher-presentation') {
@@ -497,8 +527,16 @@ if (window.parent !== window && window.name === 'dasher-presentation') {
     notifyDeck('back');
   };
   document.addEventListener('keydown', (event) => {
-    if (modal.open || event.repeat || event.ctrlKey || event.metaKey || event.altKey ||
-        event.target.isContentEditable || event.target.closest('input, textarea, select')) return;
+    if (
+      modal.open ||
+      event.repeat ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey ||
+      event.target.isContentEditable ||
+      event.target.closest('input, textarea, select')
+    )
+      return;
     if (event.key.toLowerCase() === 'f') notifyDeck('fullscreen');
   });
 }

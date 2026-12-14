@@ -40,7 +40,7 @@ function governanceAnswer(q, rows) {
     return answer(
       'Forecast operating cost per student is ' +
         money(Math.round(f.forecast / rows.length)) +
-        '. Including signed awards, the forecast is ' +
+        '. Approved loans and forecast operating costs together total ' +
         money(Math.round((f.signed + f.forecast) / rows.length)) +
         ' per student.',
     );
@@ -54,7 +54,7 @@ function governanceAnswer(q, rows) {
         over +
         '. Travel is R4 500 over plan. Trustees should request a revised travel plan. ' +
         f.overdue +
-        ' overdue payments total ' +
+        ' overdue invoices total ' +
         money(f.due) +
         '. ' +
         (f.mismatch ? 'One amount still needs verification.' : 'All flagged amounts have been checked.'),
@@ -65,14 +65,12 @@ function governanceAnswer(q, rows) {
       'In this example, programme staff check evidence, finance reconciles invoices and a separate signatory authorises transfers. Trustees decide on budget changes. The demo cannot release funds.',
     );
   }
-  if (
-    /overall budget|total programme|combined budget|total budget|including (admin|operating)/.test(q)
-  ) {
+  if (/overall budget|total programme|combined budget|total budget|including (admin|operating)/.test(q)) {
     return answer(
       money(bursaryLimit + f.limit) +
         ' in total. The board set aside ' +
         money(bursaryLimit) +
-        ' for bursaries and ' +
+        ' for student loans and ' +
         money(f.limit) +
         ' for operating costs. They are tracked separately.',
     );
@@ -109,41 +107,34 @@ function governanceAnswer(q, rows) {
 }
 function renderBoard() {
   const f = boardFigures(records());
+  const ledger = loans.summary();
   const variance = (n) => (n === 0 ? 'On plan' : money(Math.abs(n)) + (n > 0 ? ' over' : ' under'));
   const row = (r) =>
     `<tr><th scope="row">${r.item}</th><td>${money(r.limit)}</td><td>${money(r.spent)}</td><td>${money(r.forecast)}</td><td>${variance(r.forecast - r.limit)}</td></tr>`;
   $('boardContent').innerHTML = `
-    <div class="decision"><h2>Travel costs</h2>
+    <div class="decision"><h2>Loan repayments and costs</h2>
+    <p><b>Students have repaid ${money(ledger.repaid)}.</b> Of the ${money(ledger.balance)} still outstanding, ${money(ledger.due)} is overdue across ${ledger.overdueCount} loans. The rest is due later.</p>
     <p>Ask management to revise the travel plan before approving more visits. We expect travel to cost R4 500 more than planned. After a R1 000 saving on systems, the shortfall is <b>${money(f.forecast - f.limit)}</b>.</p>
-    <p>The ${money(bursaryLimit - f.signed)} available for new awards is reserved for bursaries. Before using those funds for anything else, check the donor’s terms and get the trustees’ approval.</p></div>
-    <div class="boardGrid"><div class="panel"><h2>Bursary commitments</h2>
+    <p>The loan budget has ${money(bursaryLimit - f.signed)} left for new students. Before using those funds for anything else, check the donor’s terms and get the trustees’ approval.</p></div>
+    <div class="boardGrid"><div class="panel"><h2>Loan commitments</h2>
     ${facts([
       ['Annual allocation', money(bursaryLimit)],
-      ['Signed awards', money(f.signed)],
-      ['Paid to date', money(f.paid)],
+      ['Approved loans', money(f.signed)],
+      ['Advanced to date', money(f.paid)],
       ['Committed but unpaid', money(f.signed - f.paid)],
-      ['Available for new awards', money(bursaryLimit - f.signed)],
+      ['Available for new loans', money(bursaryLimit - f.signed)],
     ])}</div>
     <div class="panel"><h2>Open cases</h2>${facts([
       ['Students supported', register.length],
-      ['Payments past due', f.overdue + ' totalling ' + money(f.due)],
+      ['Invoices past due', f.overdue + ' totalling ' + money(f.due)],
       ['Missing documents', f.docs],
-      ['Renewal reviews due', f.renewals],
+      ['Annual reviews due', f.renewals],
       ['Unverified amounts', Number(f.mismatch)],
     ])}</div></div>
     <div class="panel"><h2>Operating costs</h2><p>The annual programme budget is ${money(bursaryLimit + f.limit)}, including ${money(f.limit)} for operations. The forecast includes amounts already spent.</p>
     <div class="tablewrap" role="region" aria-label="Annual cost comparison" tabindex="0"><table><thead><tr><th>Cost</th><th>Budget</th><th>Spent to date</th><th>Year-end forecast</th><th>Variance</th></tr></thead><tbody>
     ${overheads.map(row).join('')}</tbody><tfoot>${row({ item: 'Total', limit: f.limit, spent: f.cost, forecast: f.forecast })}</tfoot></table></div></div>
-    <div class="panel"><h2>Who checks what?</h2>
-    <p><b>Programme staff</b> check registration and award letters. <b>Finance</b> reconciles invoices and records transfers after a separate signatory approves them.</p>
+    <div class="panel"><h2>Proposed checks</h2>
+    <p><b>Programme staff</b> check registration and loan agreements. <b>Finance</b> reconciles invoices and records transfers after a separate signatory approves them.</p>
     <p><b>Management</b> explains variances and reports overdue items. <b>Trustees</b> review exceptions, record conflicts of interest and minute budget decisions.</p></div>`;
-}
-function viewBoard(show) {
-  $('board').hidden = !show;
-  $('workspace').hidden = show;
-  $('boardTab').setAttribute('aria-pressed', String(show));
-  $('staffTab').setAttribute('aria-pressed', String(!show));
-  $('tools').hidden = show;
-  $('pageTitle').textContent = show ? 'Board report' : 'Bursary dashboard';
-  if (show) renderBoard();
 }

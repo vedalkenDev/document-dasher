@@ -726,3 +726,10 @@ tfoot {
     border-radius: 0;
   }
 }
+
+.title, nav.controls { flex-wrap: wrap; }
+.notice a { color: var(--green); text-decoration: underline; }
+@media (max-width: 620px) {
+  nav.controls { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  nav.controls button { padding-inline: 6px; }
+}

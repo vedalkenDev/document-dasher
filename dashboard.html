@@ -7,6 +7,7 @@
     <link rel="icon" href="assets/mark.svg" />
     <link rel="stylesheet" href="shared.css" />
     <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="loans.css" />
   </head>
   <body>
     <header>
@@ -19,14 +20,26 @@
       <div class="bar title">
         <div>
           <small>Iqraa Trust case study · Durban · 15 March 2026</small>
-          <h1 id="pageTitle">Bursary dashboard</h1>
+          <h1 id="pageTitle">Student loans</h1>
         </div>
         <nav class="controls" aria-label="Report view">
-          <button id="staffTab" aria-pressed="true">Staff register</button
-          ><button id="boardTab" aria-pressed="false">Board report</button>
+          <button id="applicationsTab" aria-pressed="false">Applications</button>
+          <button id="staffTab" aria-pressed="true">Loan register</button
+          ><button id="repaymentsTab" aria-pressed="false">Repayments</button>
+          <button id="boardTab" aria-pressed="false">Board report</button>
         </nav>
       </div>
-      <p class="notice">All names and figures are fictional. The inbox uses sample emails.</p>
+      <p class="notice">
+        Fictional records and office procedures.
+        <a href="https://www.iqraatrust.org/meet-the-team" target="_blank" rel="noopener"
+          >Iqraa Trust’s loan criteria</a
+        >
+        ·
+        <a href="https://www.iqraatrust.org/sector-analysis-copy" target="_blank" rel="noopener"
+          >Governance</a
+        >
+      </p>
+      <section id="loanView" hidden></section>
       <section id="board" hidden>
         <div class="bar">
           <b>All areas · 2026 financial year</b>
@@ -39,7 +52,7 @@
       <div id="workspace">
         <section class="inbox" aria-label="Documents for review">
           <div>
-            <small>Outlook · Sample inbox</small>
+            <small>Outlook · Existing loans only</small>
             <h2 id="inboxTitle"></h2>
             <p id="inboxHint"></p>
           </div>
@@ -57,7 +70,7 @@
                 maxlength="240"
                 autocomplete="off"
                 required
-                placeholder="e.g. Who needs a renewal?"
+                placeholder="e.g. Which loans need review?"
               /><button class="primary">Find</button>
             </div>
           </form>
@@ -72,9 +85,7 @@
               <h2>Student register</h2>
               <button id="csv">Excel (CSV)</button>
             </div>
-            <p id="matchInfo" hidden>
-              Matching students <button data-filter="all">Clear results</button>
-            </p>
+            <p id="matchInfo" hidden>Matching students <button data-filter="all">Clear results</button></p>
             <div class="controls filters">
               <input
                 id="search"
@@ -85,14 +96,14 @@
               <select id="status" aria-label="Case status">
                 <option value="all">All students</option>
                 <option value="open">Needs follow-up</option>
-                <option value="payment">Overdue payment</option>
+                <option value="payment">Overdue invoice</option>
                 <option value="document">Missing document</option>
-                <option value="renewal">Renewal due</option>
-                <option value="clear">Up to date</option>
+                <option value="renewal">Review due</option>
+                <option value="clear">File checked</option>
               </select>
             </div>
             <div class="student headings">
-              <span>Student</span><span>Home area</span><span>Award</span><span>Status</span>
+              <span>Student</span><span>Home area</span><span>Loan limit</span><span>Status</span>
             </div>
             <div id="list"></div>
             <div class="bar pager">
@@ -117,8 +128,8 @@
           ><button id="reset">Reset demo</button>
         </div>
         <p class="foot">
-          Questions stay in your browser. Your changes last until you reset or close this tab. No
-          money moves.
+          Questions stay in your browser. Your changes last until you reset or close this tab. No money
+          moves.
         </p>
       </div>
     </main>
@@ -130,6 +141,7 @@
     <script src="register.js"></script>
     <script src="assets/fflate.js"></script>
     <script src="office.js"></script>
+    <script src="loans.js"></script>
     <script src="board.js"></script>
     <script src="selection.js"></script>
     <script src="lookup.js"></script>

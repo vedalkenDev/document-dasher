@@ -11,7 +11,13 @@ window.register = [
     "paid": 4500,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 375,
+      "scheduled": 1125,
+      "received": 750
+    }
   },
   {
     "id": "UM-002",
@@ -24,7 +30,13 @@ window.register = [
     "paid": 9600,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 800,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "UM-003",
@@ -37,7 +49,13 @@ window.register = [
     "paid": 6000,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 500,
+      "scheduled": 1500,
+      "received": 1500
+    }
   },
   {
     "id": "UM-004",
@@ -50,7 +68,13 @@ window.register = [
     "paid": 11000,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 916,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "UM-005",
@@ -63,7 +87,13 @@ window.register = [
     "paid": 5600,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 466,
+      "scheduled": 1398,
+      "received": 1398
+    }
   },
   {
     "id": "UM-006",
@@ -76,7 +106,13 @@ window.register = [
     "paid": 6300,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 525,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "UM-007",
@@ -89,7 +125,13 @@ window.register = [
     "paid": 8400,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 700,
+      "scheduled": 2100,
+      "received": 2100
+    }
   },
   {
     "id": "UM-008",
@@ -102,7 +144,13 @@ window.register = [
     "paid": 5700,
     "issue": "renewal",
     "review": "2026-03-28",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 475,
+      "scheduled": 1425,
+      "received": 950
+    }
   },
   {
     "id": "UM-009",
@@ -115,7 +163,13 @@ window.register = [
     "paid": 11500,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 958,
+      "scheduled": 2874,
+      "received": 2874
+    }
   },
   {
     "id": "UM-010",
@@ -128,7 +182,13 @@ window.register = [
     "paid": 7200,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 600,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "UM-011",
@@ -141,7 +201,13 @@ window.register = [
     "paid": 4400,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 366,
+      "scheduled": 1098,
+      "received": 1098
+    }
   },
   {
     "id": "UM-012",
@@ -154,7 +220,13 @@ window.register = [
     "paid": 9800,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 816,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "UM-013",
@@ -167,7 +239,13 @@ window.register = [
     "paid": 5900,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 491,
+      "scheduled": 1473,
+      "received": 1473
+    }
   },
   {
     "id": "UM-014",
@@ -180,7 +258,13 @@ window.register = [
     "paid": 9000,
     "issue": "payment",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 750,
+      "scheduled": 2250,
+      "received": 1500
+    }
   },
   {
     "id": "UM-015",
@@ -193,7 +277,13 @@ window.register = [
     "paid": 8400,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 700,
+      "scheduled": 2100,
+      "received": 2100
+    }
   },
   {
     "id": "UM-016",
@@ -206,7 +296,13 @@ window.register = [
     "paid": 5000,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 416,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "UM-017",
@@ -219,7 +315,13 @@ window.register = [
     "paid": 8800,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 733,
+      "scheduled": 2199,
+      "received": 2199
+    }
   },
   {
     "id": "UM-018",
@@ -232,7 +334,13 @@ window.register = [
     "paid": 4800,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 400,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "UM-019",
@@ -245,7 +353,13 @@ window.register = [
     "paid": 12500,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 1041,
+      "scheduled": 3123,
+      "received": 3123
+    }
   },
   {
     "id": "UM-020",
@@ -258,7 +372,13 @@ window.register = [
     "paid": 7300,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 608,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "UM-021",
@@ -273,7 +393,13 @@ window.register = [
     "review": "2026-11-30",
     "missing": [
       "Proof of registration"
-    ]
+    ],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 400,
+      "scheduled": 1200,
+      "received": 1200
+    }
   },
   {
     "id": "UM-022",
@@ -286,7 +412,13 @@ window.register = [
     "paid": 9200,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 766,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "UM-023",
@@ -299,7 +431,13 @@ window.register = [
     "paid": 6200,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 516,
+      "scheduled": 1548,
+      "received": 1548
+    }
   },
   {
     "id": "UM-024",
@@ -312,7 +450,13 @@ window.register = [
     "paid": 8800,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 733,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "CH-001",
@@ -325,7 +469,13 @@ window.register = [
     "paid": 8600,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 716,
+      "scheduled": 2148,
+      "received": 2148
+    }
   },
   {
     "id": "CH-002",
@@ -338,7 +488,13 @@ window.register = [
     "paid": 4900,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 408,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "CH-003",
@@ -351,7 +507,13 @@ window.register = [
     "paid": 7200,
     "issue": "payment",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 600,
+      "scheduled": 1800,
+      "received": 1800
+    }
   },
   {
     "id": "CH-004",
@@ -364,7 +526,13 @@ window.register = [
     "paid": 7200,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 600,
+      "scheduled": 1800,
+      "received": 1200
+    }
   },
   {
     "id": "CH-005",
@@ -377,7 +545,13 @@ window.register = [
     "paid": 10000,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 833,
+      "scheduled": 2499,
+      "received": 2499
+    }
   },
   {
     "id": "CH-006",
@@ -390,7 +564,13 @@ window.register = [
     "paid": 7700,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 641,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "CH-007",
@@ -405,7 +585,13 @@ window.register = [
     "review": "2026-11-30",
     "missing": [
       "Results statement"
-    ]
+    ],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 333,
+      "scheduled": 999,
+      "received": 999
+    }
   },
   {
     "id": "CH-008",
@@ -418,7 +604,13 @@ window.register = [
     "paid": 10000,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 833,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "CH-009",
@@ -431,7 +623,13 @@ window.register = [
     "paid": 6300,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 525,
+      "scheduled": 1575,
+      "received": 1575
+    }
   },
   {
     "id": "CH-010",
@@ -444,7 +642,13 @@ window.register = [
     "paid": 9500,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 791,
+      "scheduled": 2373,
+      "received": 1582
+    }
   },
   {
     "id": "CH-011",
@@ -457,7 +661,13 @@ window.register = [
     "paid": 8000,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 666,
+      "scheduled": 1998,
+      "received": 1998
+    }
   },
   {
     "id": "CH-012",
@@ -470,7 +680,13 @@ window.register = [
     "paid": 5100,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 425,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "CH-013",
@@ -483,7 +699,13 @@ window.register = [
     "paid": 7000,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 583,
+      "scheduled": 1749,
+      "received": 1749
+    }
   },
   {
     "id": "CH-014",
@@ -496,7 +718,13 @@ window.register = [
     "paid": 7400,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 616,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "CH-015",
@@ -509,7 +737,13 @@ window.register = [
     "paid": 9800,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 816,
+      "scheduled": 2448,
+      "received": 2448
+    }
   },
   {
     "id": "CH-016",
@@ -522,7 +756,13 @@ window.register = [
     "paid": 6300,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 525,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "PH-001",
@@ -535,7 +775,13 @@ window.register = [
     "paid": 6000,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 500,
+      "scheduled": 1500,
+      "received": 1500
+    }
   },
   {
     "id": "PH-002",
@@ -548,7 +794,13 @@ window.register = [
     "paid": 8000,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 666,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "PH-003",
@@ -561,7 +813,13 @@ window.register = [
     "paid": 6600,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 550,
+      "scheduled": 1650,
+      "received": 1650
+    }
   },
   {
     "id": "PH-004",
@@ -574,7 +832,13 @@ window.register = [
     "paid": 8000,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 666,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "PH-005",
@@ -587,7 +851,13 @@ window.register = [
     "paid": 8800,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 733,
+      "scheduled": 2199,
+      "received": 1466
+    }
   },
   {
     "id": "PH-006",
@@ -600,7 +870,13 @@ window.register = [
     "paid": 5300,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 441,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "PH-007",
@@ -613,7 +889,13 @@ window.register = [
     "paid": 7600,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 633,
+      "scheduled": 1899,
+      "received": 1899
+    }
   },
   {
     "id": "PH-008",
@@ -626,7 +908,13 @@ window.register = [
     "paid": 6900,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 575,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "PH-009",
@@ -639,7 +927,13 @@ window.register = [
     "paid": 10300,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 858,
+      "scheduled": 2574,
+      "received": 2574
+    }
   },
   {
     "id": "PH-010",
@@ -652,7 +946,13 @@ window.register = [
     "paid": 6100,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 508,
+      "scheduled": 0,
+      "received": 0
+    }
   },
   {
     "id": "PH-011",
@@ -665,7 +965,13 @@ window.register = [
     "paid": 6100,
     "issue": "renewal",
     "review": "2026-03-31",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": true,
+      "monthly": 508,
+      "scheduled": 1524,
+      "received": 1524
+    }
   },
   {
     "id": "PH-012",
@@ -678,7 +984,13 @@ window.register = [
     "paid": 7800,
     "issue": "",
     "review": "2026-11-30",
-    "missing": []
+    "missing": [],
+    "plan": {
+      "studyingPayments": false,
+      "monthly": 650,
+      "scheduled": 0,
+      "received": 0
+    }
   }
 ];
 window.programme = {
@@ -707,7 +1019,7 @@ window.programme = {
   "cases": {
     "UM-008": {
       "item": "28 March",
-      "source": "Award review date"
+      "source": "Loan review date"
     },
     "UM-014": {
       "item": "Tuition",
@@ -715,7 +1027,7 @@ window.programme = {
       "due": "10 March",
       "entry": 8500,
       "approved": 5800,
-      "source": "Award, invoice and payment register"
+      "source": "Loan agreement, invoice and payment register"
     },
     "UM-021": {
       "item": "Proof of registration",
@@ -727,7 +1039,7 @@ window.programme = {
       "due": "12 March",
       "entry": 4200,
       "approved": 4200,
-      "source": "Award, invoice and payment register"
+      "source": "Loan agreement, invoice and payment register"
     },
     "CH-007": {
       "item": "Results statement",
@@ -735,7 +1047,7 @@ window.programme = {
     },
     "PH-011": {
       "item": "31 March",
-      "source": "Award review date"
+      "source": "Loan review date"
     }
   },
   "incoming": [
@@ -750,6 +1062,22 @@ window.programme = {
       "type": "Proof of registration",
       "file": "UM-021.eml",
       "attachment": "Fictional practice document\r\nProof of registration\r\nStudent ID: UM-021\r\nStudent: Itumeleng Selepe\r\nCollege: Marula Bay College\r\nYear: 2026"
+    }
+  ],
+  "applications": [
+    {
+      "id": "A01",
+      "name": "Naledi Radebe",
+      "type": "First application",
+      "course": "Accounting · Year 1",
+      "amount": 18000
+    },
+    {
+      "id": "A02",
+      "name": "Yusuf Ismail",
+      "type": "Annual reapplication",
+      "course": "Nursing · Year 2",
+      "amount": 21000
     }
   ]
 };
