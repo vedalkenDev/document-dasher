@@ -167,6 +167,39 @@ if (document.fullscreenEnabled) {
   window.addEventListener('resize', syncFullscreen);
   syncFullscreen();
 }
+// Navigating the top-level document would end the browser's full-screen session.
+const deck = $('#root');
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="dashboard.html"]');
+  if (!link || !document.fullscreenElement || event.defaultPrevented || event.button !== 0 ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+
+  const frame = document.createElement('iframe');
+  frame.name = 'dasher-presentation';
+  frame.title = 'Bursary dashboard';
+  frame.src = link.href;
+  frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--paper)';
+  const scroll = window.scrollY;
+  deck.inert = true;
+  document.body.style.overflow = 'hidden';
+  document.body.append(frame);
+  frame.focus();
+
+  function handleDashboard(message) {
+    if (message.source !== frame.contentWindow || (location.protocol !== 'file:' && message.origin !== location.origin)) return;
+    if (message.data === 'dasher:fullscreen') $('#fullscreen').click();
+    if (message.data !== 'dasher:back') return;
+    window.removeEventListener('message', handleDashboard);
+    frame.remove();
+    deck.inert = false;
+    document.body.style.overflow = '';
+    link.focus({ preventScroll: true });
+    window.scrollTo(0, scroll);
+  }
+  window.addEventListener('message', handleDashboard);
+});
+
 $('#menu').onclick = () =>
   openPanel('Contents', slides.map((s, i) => choice(label(i), number(i), `data-go="${i}"`)).join(''));
 $('#close').onclick = () => dialog.close();
@@ -234,7 +267,7 @@ document.addEventListener('click', (e) => {
   }
 });
 document.addEventListener('keydown', (e) => {
-  if (dialog.open || e.altKey || e.metaKey || e.ctrlKey) return;
+  if (deck.inert || dialog.open || e.altKey || e.metaKey || e.ctrlKey) return;
   if (e.target.isContentEditable || e.target.closest('input, textarea, select')) return;
   if (e.key.toLowerCase() === 'f' && !e.repeat) $('#fullscreen')?.click();
   if (e.key === 'Escape' && document.fullscreenElement) document.exitFullscreen();

@@ -488,3 +488,17 @@ $('boardTab').onclick = () => viewBoard(true);
 $('staffTab').onclick = () => viewBoard(false);
 if (location.hash === '#board') viewBoard(true);
 if (location.hash === '#ask') $('findToggle').click();
+
+if (window.parent !== window && window.name === 'dasher-presentation') {
+  const notifyDeck = (action) =>
+    window.parent.postMessage('dasher:' + action, location.protocol === 'file:' ? '*' : location.origin);
+  $('back').onclick = (event) => {
+    event.preventDefault();
+    notifyDeck('back');
+  };
+  document.addEventListener('keydown', (event) => {
+    if (modal.open || event.repeat || event.ctrlKey || event.metaKey || event.altKey ||
+        event.target.isContentEditable || event.target.closest('input, textarea, select')) return;
+    if (event.key.toLowerCase() === 'f') notifyDeck('fullscreen');
+  });
+}
