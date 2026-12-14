@@ -198,11 +198,11 @@ footer div {
   height: 0.28em;
   background: #dadbd5;
 }
-#steps button[aria-current],
+#steps button[aria-current="step"],
 #steps button:hover {
   background: none;
 }
-#steps button[aria-current]:before,
+#steps button[aria-current="step"]:before,
 #steps button:hover:before {
   background: var(--green);
 }
@@ -798,4 +798,19 @@ h3 em {
  .intakeSlide {gap:1em;}
  .scanStack {grid-row:1;}
  .scanStack img {max-height:25vh;}
+}
+
+#slide0 blockquote {margin:1em 0 .65em; font-size:1.48em; font-weight:700; letter-spacing:-.045em; line-height:1.25;}
+#slide0 blockquote em {white-space:nowrap;}
+#closing .paper {align-self:stretch;}
+#closing .paper:last-child {background:var(--soft);}
+#closing .paper h3 {margin:0 0 .35em;}
+#closing .paper p {margin:0;}
+#closing .pilot {margin:1.6em 0 .8em; max-width:64ch;}
+#closing > article > h3 {margin:0;}
+#steps button {min-height:30px;}
+@media(max-width:700px){
+  #slide0 blockquote {font-size:1.3em;}
+  #closing h3 {font-size:1.8em;}
+  #counter {min-width:0;}
 }

@@ -12,8 +12,8 @@ const labels = {
   renewal: 'Review due',
   clear: 'File checked',
 };
-const key = 'dasher.durban.v3';
-let historyLog = JSON.parse(sessionStorage.getItem(key) || '[]');
+let historyLog = loadActions();
+const records = () => loanRecords(historyLog);
 const actions = {
   correct: 'Corrected the register to match the loan agreement',
   hold: 'Referred to finance',
@@ -21,19 +21,6 @@ const actions = {
   document: 'Document verified and filed',
   renewal: 'Completed annual review',
 };
-function records() {
-  return register.map((r) => {
-    const events = historyLog.filter((e) => e.id === r.id).map((e) => e.action);
-    const done = events.includes(r.issue);
-    return {
-      ...r,
-      status: done || !r.issue ? 'clear' : r.issue,
-      corrected: events.includes('correct'),
-      held: events.includes('hold'),
-      paid: r.paid + (events.includes('payment') ? cases[r.id].amount : 0),
-    };
-  });
-}
 let page = 0,
   filtered = [];
 const size = 7;
@@ -47,6 +34,8 @@ function render() {
   const returns = {
     '#applications': 'apply',
     '#scan': 'apply',
+    '#filing': 'slide7',
+    '#slide0': 'slide0',
     '#repayments': 'repay',
     '#board': 'slide6',
     '#ask': 'slide4',
@@ -453,7 +442,7 @@ document.addEventListener('click', (e) => {
   }
   if (d.act) {
     historyLog.push({ id: d.student, action: d.act });
-    sessionStorage.setItem(key, JSON.stringify(historyLog));
+    sessionStorage.setItem(historyKey, JSON.stringify(historyLog));
     render();
     const updated = records().find((r) => r.id === d.student);
     if (updated.status === 'clear') {
@@ -469,7 +458,7 @@ document.addEventListener('click', (e) => {
   if ('reset' in d) {
     clearAnswer();
     historyLog = [];
-    sessionStorage.removeItem(key);
+    sessionStorage.removeItem(historyKey);
     loans.reset();
     area = areas[0];
     filter('all');

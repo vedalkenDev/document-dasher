@@ -26,7 +26,7 @@
 <path stroke="#86b6a2" d="M74 279Q72 269 85 269H249Q265 269 276 256L300 231Q304 226 318 226H512" stroke-width="4"/>
 <path d="M93 385L101 431Q102 442 114 442H478Q486 442 489 430L502 354Q431 431 93 385" fill="url(#dots)" opacity=".38" stroke="none"/>
 <rect x="120" y="304" width="156" height="55" rx="6" fill="#fffcf1"/>
-<text x="198" y="339" fill="#192e29" stroke="none" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="19" letter-spacing="2">BURSARIES</text>
+<text x="198" y="339" fill="#192e29" stroke="none" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="19" letter-spacing="2">LOANS</text>
 <circle cx="446" cy="381" r="76" fill="#192e29"/>
 <circle cx="441" cy="374" r="76" fill="#f4b75a"/>
 <circle cx="441" cy="374" r="64" stroke-width="2" stroke-dasharray="3 6"/>

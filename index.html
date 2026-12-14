@@ -16,7 +16,7 @@
       data-width="1920"
       data-height="1080"
       data-start="0"
-      data-duration="104"
+      data-duration="112"
     >
       <header>
         <b class="brand"><img src="assets/mark.svg" alt="" />Document Dasher</b>
@@ -28,19 +28,18 @@
         data-start="0"
         data-duration="8"
         data-track-index="0"
-        aria-label="Student loans"
+        aria-label="Opening call"
       >
         <article>
           <div class="hero">
             <div>
               <div class="label">Iqraa Trust · Student loans · Durban</div>
               <h1>Document<br /><em>Dasher</em></h1>
-              <p>
-                How do you keep track of a student loan from the first application to the last repayment?
-              </p>
+              <blockquote>“My college sent them through. <em>Did you get them?</em>”</blockquote>
+              <p>Busisiwe’s results are in the inbox. Why is she still on the call list?</p>
               <div class="actions">
                 <button class="primary" data-go="1">Follow a loan</button
-                ><a class="launch" href="dashboard.html">Open dashboard</a>
+                ><a class="launch" href="dashboard.html#slide0">Open dashboard</a>
               </div>
             </div>
             <img
@@ -56,19 +55,21 @@
         data-start="8"
         data-duration="8"
         data-track-index="0"
-        aria-label="Applications"
+        aria-label="Paper application"
       >
         <article class="split intakeSlide">
           <div>
             <div class="label">First application · Chatsworth</div>
             <h2>Do we have to <em>type it all in?</em></h2>
-            <p>Sihle’s envelope has two pages. A loan application and a college fee statement.</p>
-            <p>Scan both pages, then check the figures against the originals.</p>
+            <p>Sihle brought her application and college fee statement to the office.</p>
+            <p>Can we capture both pages and still spot what’s missing?</p>
             <div class="actions">
               <a class="launch primary" href="dashboard.html#scan">Scan application</a>
               <button data-go="2">Open Outlook</button>
             </div>
-            <p class="hint"><a href="dashboard.html#applications">Review applications</a> · Fictional papers</p>
+            <p class="hint">
+              <a href="dashboard.html#applications">Review applications</a> · Fictional papers
+            </p>
           </div>
           <div class="scanStack">
             <img src="assets/intake/fees.png" alt="Sample college fee statement" />
@@ -86,7 +87,7 @@
       >
         <article>
           <div class="label">Existing loan · Sample follow-up · 15 March 2026</div>
-          <h2>Busisiwe’s results <em>have arrived.</em></h2>
+          <h2>Here’s the email <em>from Busisiwe’s college.</em></h2>
           <div class="office outlook">
             <div class="appBar"><b>Outlook</b> Student Funding</div>
             <div class="mailLayout">
@@ -127,7 +128,7 @@
       >
         <article>
           <div class="label">Example register · CH-007.txt saved</div>
-          <h2>Excel still says <em>outstanding.</em></h2>
+          <h2>What would <em>a colleague see?</em></h2>
           <div class="office workbook"></div>
           <div class="officeAction">
             <span>Update Busisiwe’s results in cell C8.</span>
@@ -148,7 +149,7 @@
           <h2>She’s still on <em>the call list.</em></h2>
           <div class="office workbook"></div>
           <div class="officeAction">
-            <span>Someone still has to take her off the list. How does Document Dasher handle it?</span>
+            <span>How would your colleagues know her results had arrived?</span>
             <button class="primary" data-go="5">View the register</button>
           </div>
         </article>
@@ -173,7 +174,9 @@
             <div class="row"><strong id="queue"></strong><small>Reason</small></div>
             <div id="cases"></div>
           </div>
-          <p class="hint">Select Chatsworth to find Busisiwe’s file, or All areas to see the full list.</p>
+          <p id="registerHint" class="hint">
+            Select Chatsworth to find Busisiwe’s file, or All areas to see the full list.
+          </p>
         </article>
       </section>
       <section
@@ -207,7 +210,7 @@
       >
         <article>
           <div class="label">Staff review &nbsp; / &nbsp; UM-014</div>
-          <h2>Which amount <em>belongs in Excel?</em></h2>
+          <h2>Who can <em>change the figure?</em></h2>
           <div class="split">
             <div>
               <p>The register says <b>R8 500</b>. The loan agreement and invoice both say <b>R5 800</b>.</p>
@@ -229,12 +232,12 @@
         data-start="64"
         data-duration="8"
         data-track-index="0"
-        aria-label="Questions"
+        aria-label="Funding"
       >
         <article>
           <div class="label">Monthly report</div>
-          <h2>What’s still <em>outstanding?</em></h2>
-          <p class="hint">Choose a question to see the answer and where the figures came from.</p>
+          <h2>Is there room for <em>another loan?</em></h2>
+          <p class="hint">How much of this year’s loan budget have we already promised?</p>
           <div class="split asks">
             <div id="prompts"></div>
             <div class="paper proof" id="answer" aria-live="polite"></div>
@@ -253,7 +256,7 @@
       >
         <article>
           <div class="label">Interest-free loans · Example agreement</div>
-          <h2>When does <em>repayment start?</em></h2>
+          <h2>Is Lerato’s payment <em>overdue?</em></h2>
           <div class="split">
             <div class="paper">
               <h3>During study</h3>
@@ -271,7 +274,7 @@
             </div>
           </div>
           <div class="officeAction">
-            <span>Lerato’s March instalment is R375. Has it reached the bank?</span>
+            <span>Lerato Mokwena · UM-001 · R375 due on 1 March</span>
             <a class="launch primary" href="dashboard.html#repayments">Check repayments</a>
           </div>
         </article>
@@ -285,16 +288,16 @@
         aria-label="Time and errors"
       >
         <article>
-          <div class="label">Pilot · A test for your team</div>
-          <h2>Would this <em>save us time?</em></h2>
+          <div class="label">Your last report</div>
+          <h2>What took <em>the longest?</em></h2>
           <div class="split">
             <div class="paper">
-              <b>Time to prepare the report</b>
+              <b>Preparing the report</b>
               <h3>Minutes <em>saved</em></h3>
               <p>Time the same report both ways. Include the time someone spends checking the figures.</p>
             </div>
             <div class="paper">
-              <b>Errors corrected</b>
+              <b>Checking the figures</b>
               <h3>Errors <em>fixed</em></h3>
               <p>
                 Put known mistakes in a copy. Count how many each method fixes and how many new errors it
@@ -302,7 +305,7 @@
               </p>
             </div>
           </div>
-          <p class="hint">Which report would you choose for the test?</p>
+          <p class="hint">When would you be happy to put your name on the report?</p>
         </article>
       </section>
       <section
@@ -315,32 +318,26 @@
       >
         <article>
           <div class="label">Board report · March</div>
-          <h2>Why do we expect a <em>R3 500 shortfall?</em></h2>
+          <h2>What do the <em>trustees see?</em></h2>
           <div class="columns">
             <div>
-              <b>Travel</b>
-              <p>
-                Visits to students will cost R4 500 more than planned if spending continues at this rate.
-              </p>
+              <b>Student repayments</b>
+              <p>Check how much is overdue after recording Lerato’s R375 payment.</p>
             </div>
             <div>
-              <b>Office costs</b>
+              <b>Operating costs</b>
               <p>
-                We expect to spend R1 000 less on systems and reporting. That leaves a projected shortfall
-                of R3 500.
+                Travel is R4 500 over plan. A R1 000 saving on systems leaves a projected gap of
+                <strong>R3 500</strong>.
               </p>
             </div>
             <div>
               <b>For discussion</b>
-              <p>
-                Ask for a revised travel plan. The R120 000 still available for student loans is set aside
-                for students.
-              </p>
+              <p>Would you ask for a revised travel plan? What else would you need to see?</p>
             </div>
           </div>
           <p class="hint">
-            This sample report shows totals. Student names, documents and bank details stay out of the
-            report.
+            The trustees see totals. Student names and bank details stay out of the report.
           </p>
           <a class="launch" href="dashboard.html#board">Open the board report</a>
         </article>
@@ -351,44 +348,71 @@
         data-start="96"
         data-duration="8"
         data-track-index="0"
-        aria-label="Filing"
+        aria-label="Busisiwe’s file"
       >
         <article>
           <div class="split">
             <div>
               <div class="label">Chatsworth · CH-007</div>
               <h2>Does Busisiwe still <em>need a call?</em></h2>
-              <p>
-                Open the inbox. Check her name and student number on the results statement, then choose
-                <b>Verify and file</b>.
+              <p id="filingPrompt">
+                Check her name and student number against the attachment. Watch the totals when you file her
+                results.
               </p>
-              <a class="launch primary" href="dashboard.html">Open the inbox</a>
+              <a class="launch primary" href="dashboard.html#filing" id="inboxLink">Open the inbox</a>
             </div>
             <div class="paper">
-              <h3>After filing</h3>
-              <dl class="outcome">
+              <h3>Loan register</h3>
+              <dl class="outcome" aria-live="polite">
                 <div>
                   <dt>Busisiwe’s results</dt>
-                  <dd>Filed</dd>
+                  <dd id="resultStatus"></dd>
                 </div>
                 <div>
                   <dt>Files to follow up</dt>
-                  <dd>6 to 5</dd>
+                  <dd id="openCount"></dd>
                 </div>
                 <div>
                   <dt>Missing documents</dt>
-                  <dd>2 to 1</dd>
+                  <dd id="missingCount"></dd>
                 </div>
               </dl>
-
-              <p>Check the new totals in the Excel download or the Word report.</p>
-              <button data-go="5">Back to the register</button>
+              <p>Compare these figures with the board report in Word.</p>
+              <button data-go="13">Who needs the call?</button>
             </div>
           </div>
         </article>
       </section>
+      <section
+        class="clip"
+        id="closing"
+        data-start="104"
+        data-duration="8"
+        data-track-index="0"
+        aria-label="Closing"
+      >
+        <article>
+          <div class="label">Back to the phone call</div>
+          <h2>Who needs <em>that call?</em></h2>
+          <div class="split">
+            <div class="paper">
+              <h3>Busisiwe</h3>
+              <p id="closingResult"></p>
+            </div>
+            <div class="paper">
+              <h3>Sihle</h3>
+              <p>Ask for her results and check what the extra R3 500 on her application covers.</p>
+            </div>
+          </div>
+          <p class="pilot">
+            Choose a few fictional files. Try the same task both ways and compare how long it takes and
+            which mistakes we catch.
+          </p>
+          <h3>Which job would be worth <em>trying first?</em></h3>
+        </article>
+      </section>
       <footer>
-        <div id="counter"></div>
+        <div id="counter" aria-live="polite"></div>
         <div id="steps"></div>
         <div>
           <button id="prev" aria-label="Previous slide">←</button
@@ -401,6 +425,7 @@
       </dialog>
     </main>
     <script src="register.js"></script>
+    <script src="file-status.js"></script>
     <script src="questions.js"></script>
     <script src="app.js"></script>
   </body>

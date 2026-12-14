@@ -78,50 +78,93 @@ const sources = [
     'The college charged R5 800. Finance has no record of a payment yet.',
   ],
 ];
-const answers = {
-  Coverage: [
-    '24 students',
-    'Three of the 24 students in Umlazi need a follow-up.',
-    'March register · Home area',
-  ],
-  Payments: [
-    'R10 000 in overdue invoices',
-    'R5 800 for Lwazi’s tuition and R4 200 for Tumelo’s accommodation. Finance needs to check both invoices.',
-    'Payment log · Due before 15 March',
-  ],
-  Documents: [
-    '2 documents to check',
-    'Itumeleng’s proof of registration and Busisiwe’s results are in the inbox. Both still need checking.',
-    'Document checklist · Missing items',
-  ],
-  Reapplications: [
-    '2 reviews',
-    'Review Tshepo’s loan by 28 March and Samkelo’s by 31 March.',
-    'Loan files · Review dates',
-  ],
-  Budget: [
-    'R120 000 left',
-    'Of the R1 200 000 loan budget, R1 080 000 is already promised to students.',
-    'Budget sheet · Uncommitted funds',
-  ],
-};
 const groups = Object.groupBy(window.questions, (q) => q.topic);
-const topics = [...Object.keys(answers), ...Object.keys(groups).filter((t) => !(t in answers))];
-function showArea(index) {
+const topics = ['Coverage', 'Payments', 'Documents', 'Reapplications', 'Budget'];
+topics.push(...Object.keys(groups).filter((t) => !topics.includes(t)));
+const rand = (value) => 'R' + value.toLocaleString('en-US').replaceAll(',', ' ');
+let selectedQuestion = 4;
+function reportAnswer(topic, rows) {
+  const umlazi = rows.filter((r) => r.area === 'Umlazi');
+  const remaining = programme.bursaryLimit - rows.reduce((total, r) => total + r.award, 0);
+  if (topic === 'Coverage')
+    return [
+      umlazi.length + ' students',
+      'Files needing follow-up in Umlazi · ' + umlazi.filter((r) => r.status !== 'clear').length,
+      'March register · Home area',
+    ];
+  if (topic === 'Budget')
+    return [
+      rand(remaining) + ' left',
+      rand(programme.bursaryLimit - remaining) +
+        ' of the ' +
+        rand(programme.bursaryLimit) +
+        ' loan budget is already promised to students.',
+      'Budget sheet · Uncommitted funds',
+    ];
+  const pending = (status) => rows.filter((r) => r.status === status);
+  const describe = (list, text) =>
+    list.map((r) => r.name + ' · ' + text(programme.cases[r.id])).join('. ') || 'No outstanding items.';
+  if (topic === 'Payments') {
+    const unpaid = pending('payment');
+    return [
+      rand(unpaid.reduce((sum, r) => sum + programme.cases[r.id].amount, 0)) + ' overdue',
+      describe(unpaid, (c) => c.item + ' ' + rand(c.amount)),
+      'Payment log · Due before 15 March',
+    ];
+  }
+  if (topic === 'Documents') {
+    const docs = pending('document');
+    return [
+      docs.length + (docs.length === 1 ? ' document to check' : ' documents to check'),
+      describe(docs, (c) => c.item),
+      'Document checklist · Missing items',
+    ];
+  }
+  const reviews = pending('renewal');
+  return [
+    reviews.length + (reviews.length === 1 ? ' review' : ' reviews'),
+    describe(reviews, (c) => c.item),
+    'Loan files · Review dates',
+  ];
+}
+let selectedArea = 0;
+function refreshFiling() {
+  const rows = loanRecords(loadActions());
+  const filed = rows.find((r) => r.id === 'CH-007').status === 'clear';
+  $('#resultStatus').textContent = filed ? 'Filed' : 'In the inbox';
+  $('#openCount').textContent = rows.filter((r) => r.status !== 'clear').length;
+  $('#missingCount').textContent = rows.filter((r) => r.status === 'document').length;
+  $('#closingResult').textContent = filed
+    ? 'Her results are on file. Nobody needs to phone her for another copy.'
+    : 'Her results are in the inbox. Check the attachment before asking her for another copy.';
+  $('#filingPrompt').textContent = filed
+    ? 'Her results are on file. The board report now shows the updated count.'
+    : 'Check her name and student number against the attachment. Watch the totals when you file her results.';
+  $('#inboxLink').textContent = filed ? 'View the register' : 'Open the inbox';
+  $('#registerHint').textContent = filed
+    ? 'Busisiwe’s results are filed. Choose All areas to see who still needs a follow-up.'
+    : 'Select Chatsworth to find Busisiwe’s file, or All areas to see the full list.';
+  ask(selectedQuestion, rows);
+  showArea(selectedArea, rows);
+}
+function showArea(index, rows = loanRecords(loadActions())) {
+  selectedArea = index;
   const area = areas[index];
+  const open = new Set(rows.filter((r) => r.status !== 'clear').map((r) => r.id));
+  const files = area.files.filter(([id]) => open.has(id));
   $('#explore').href = 'dashboard.html?area=' + encodeURIComponent(area.name);
   $('#areas').innerHTML = areas
     .map((a, i) => `<button data-area="${i}" aria-pressed="${i === index}">${a.name}</button>`)
     .join('');
   $('#stats').innerHTML = [
     [area.count, 'Students funded'],
-    [area.files.length, 'Need follow-up'],
-    [area.count - area.files.length, 'Up to date'],
+    [files.length, 'Need follow-up'],
+    [area.count - files.length, 'Up to date'],
   ]
     .map(([n, s]) => `<div><strong>${n}</strong>${s}</div>`)
     .join('');
-  $('#queue').textContent = area.name + ' · Open files';
-  $('#cases').innerHTML = area.files
+  $('#queue').textContent = area.name + (files.length ? ' · Open files' : ' · No files to follow up');
+  $('#cases').innerHTML = files
     .map(([id, task]) => `<button class="case" data-file="${id}">${id}<span>${task}</span></button>`)
     .join('');
 }
@@ -137,12 +180,13 @@ function decide(value) {
     ? `<p>${value === 'approve' ? 'You’ve approved the correction. Finance still needs to check the payment.' : 'The amount stays at R8 500 until finance checks the invoice.'}</p><button data-decision="">Change decision</button>`
     : '<p>Correcting the amount won’t release any money.</p><button class="primary" data-decision="approve">Correct to R5 800</button> <button data-decision="hold">Refer to finance</button>';
 }
-function ask(index) {
+function ask(index, rows = loanRecords(loadActions())) {
+  selectedQuestion = index;
   $('#prompts').innerHTML = topics
     .slice(0, 5)
     .map((t, i) => choice(groups[t][0].question, '', `data-ask="${i}" aria-pressed="${i === index}"`))
     .join('');
-  const [title, response, ref] = answers[topics[index]];
+  const [title, response, ref] = reportAnswer(topics[index], rows);
   $('#answer').innerHTML = `<h3>${title}</h3><p>${response}</p><b>${ref}</b>`;
 }
 function openPanel(title, html) {
@@ -230,6 +274,7 @@ document.addEventListener('click', (event) => {
     if (message.data !== 'dasher:back') return;
     window.removeEventListener('message', handleDashboard);
     frame.remove();
+    refreshFiling();
     deck.inert = false;
     document.body.style.overflow = '';
     link.focus({ preventScroll: true });
@@ -241,12 +286,11 @@ document.addEventListener('click', (event) => {
 $('#menu').onclick = () =>
   openPanel('Contents', slides.map((s, i) => choice(label(i), number(i), `data-go="${i}"`)).join(''));
 $('#close').onclick = () => dialog.close();
-showArea(0);
+refreshFiling();
 showSource(0);
 decide('');
-ask(1);
 $('#steps').innerHTML = slides
-  .map((s, i) => `<button data-go="${i}" aria-label="${label(i)}"></button>`)
+  .map((s, i) => `<button data-go="${i}" aria-label="${label(i)}" title="${label(i)}"></button>`)
   .join('');
 let current = -1;
 function displaySlide(index) {
@@ -255,7 +299,7 @@ function displaySlide(index) {
   slides.forEach((s, i) => {
     s.hidden = i !== index;
     s.classList.toggle('active', i === index);
-    $('#steps').children[i].toggleAttribute('aria-current', i === index);
+    $('#steps').children[i].setAttribute('aria-current', i === index ? 'step' : 'false');
   });
   $('#counter').textContent = number(index) + ' / ' + number(slides.length - 1) + '　' + label(index);
   $('#prev').disabled = index === 0;
