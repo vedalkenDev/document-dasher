@@ -140,6 +140,33 @@ $('#library').onclick = () => {
   };
   select.onchange();
 };
+if (document.fullscreenEnabled) {
+  const button = document.createElement('button');
+  button.id = 'fullscreen';
+  button.setAttribute('aria-keyshortcuts', 'F');
+  const compact = matchMedia('(max-width: 700px)');
+  function syncFullscreen() {
+    const active = Boolean(document.fullscreenElement);
+    const action = active ? 'Exit full screen' : 'Full screen';
+    button.title = action + ' (F)';
+    button.setAttribute('aria-label', action);
+    button.textContent = compact.matches ? (active ? '↙' : '⛶') : action;
+    $('header small').style.display = innerWidth <= 440 ? 'none' : '';
+  }
+  async function toggleFullscreen() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      openPanel('Full screen unavailable', '<p>Open the presentation in its own tab or use your browser’s full-screen command.</p>');
+    }
+  }
+  button.onclick = toggleFullscreen;
+  $('#menu').after(button);
+  document.addEventListener('fullscreenchange', syncFullscreen);
+  window.addEventListener('resize', syncFullscreen);
+  syncFullscreen();
+}
 $('#menu').onclick = () =>
   openPanel('Contents', slides.map((s, i) => choice(label(i), number(i), `data-go="${i}"`)).join(''));
 $('#close').onclick = () => dialog.close();
@@ -208,8 +235,10 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if (dialog.open || e.altKey || e.metaKey || e.ctrlKey) return;
+  if (e.target.isContentEditable || e.target.closest('input, textarea, select')) return;
+  if (e.key.toLowerCase() === 'f' && !e.repeat) $('#fullscreen')?.click();
+  if (e.key === 'Escape' && document.fullscreenElement) document.exitFullscreen();
   if (e.key === ' ') {
-    if (e.target.isContentEditable || e.target.closest('input, textarea, select')) return;
     e.preventDefault();
     if (!e.repeat) go(current + (e.shiftKey ? -1 : 1));
     return;
