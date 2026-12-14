@@ -46,6 +46,7 @@ function render() {
   renderInbox();
   const returns = {
     '#applications': 'apply',
+    '#scan': 'apply',
     '#repayments': 'repay',
     '#board': 'slide6',
     '#ask': 'slide4',
@@ -503,20 +504,21 @@ render();
 
 $('print').onclick = () => window.print();
 const views = ['staff', 'applications', 'repayments', 'board'];
-function showView(view) {
+function showView(view, scan = false) {
   const loanView = view === 'applications' || view === 'repayments';
   $('board').hidden = view !== 'board';
   $('workspace').hidden = view !== 'staff';
   $('loanView').hidden = !loanView;
   for (const name of views) $(name + 'Tab').setAttribute('aria-pressed', String(view === name));
   $('pageTitle').textContent = view === 'board' ? 'Board report' : 'Student loans';
-  if (loanView) loans.render(view);
+  if (loanView) loans.render(view, scan);
   if (view === 'board') renderBoard();
   if (view === 'staff' && lastQuestion) render();
 }
 for (const name of views) $(name + 'Tab').onclick = () => showView(name);
 const startView = location.hash.slice(1);
-if (views.includes(startView)) showView(startView);
+if (startView === 'scan') showView('applications', true);
+else if (views.includes(startView)) showView(startView);
 if (location.hash === '#ask') $('findToggle').click();
 
 if (window.parent !== window && window.name === 'dasher-presentation') {

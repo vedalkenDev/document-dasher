@@ -1,0 +1,144 @@
+#intake {
+  margin: 0 0 20px;
+  padding: 20px;
+  background: var(--soft);
+  border-radius: 12px;
+  scroll-margin: 12px;
+}
+#intake h3,
+#intake h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+}
+#intake .controls {
+  flex-wrap: wrap;
+}
+#intake .scanBar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+#intake.openScan {
+  background: none;
+  padding: 0;
+}
+#loanView:has(.openScan) > :not(#intake) {
+  display: none;
+}
+.scanGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 4%;
+  margin-top: 16px;
+}
+.scanPaper {
+  text-align: center;
+  background: #e5e8e1;
+  padding: 14px;
+  border-radius: 8px;
+}
+.scanPaper .controls {
+  justify-content: center;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+.scanPaper img {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 4px #172b2415);
+}
+#scanReview {
+  align-self: start;
+}
+#scanReview progress {
+  width: 100%;
+  margin-top: 1em;
+  accent-color: var(--green);
+}
+.captureFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  margin: 14px 0;
+}
+#intake .captureFields label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.captureFields input {
+  width: 100%;
+  padding: 0.5em 0.65em;
+  border-radius: 5px;
+  background: white;
+  font-size: 1rem;
+  color: var(--ink);
+  margin-top: 4px;
+}
+.captureFields input:read-only {
+  background: var(--soft);
+  border-color: transparent;
+}
+#scanFlags {
+  font-weight: 700;
+  color: var(--green);
+  font-size: 0.95rem;
+}
+#scanFlags .checkItem {
+  color: #903b15;
+  border-left: 3px solid #cf8247;
+  padding-left: 10px;
+}
+.confirmScan {
+  margin: 16px 0;
+}
+@media (max-width: 800px) {
+  .scanGrid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .scanPaper img {
+    max-height: 42vh;
+  }
+  #intake .scanBar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  #intake .controls {
+    gap: 6px;
+  }
+  .scanPaper {
+    padding: 8px;
+  }
+  .captureFields {
+    gap: 10px 8px;
+  }
+}
+
+main:has(#loanView:not([hidden]) .openScan) > :is(.title, .notice) {
+  display: none;
+}
+#loanView:has(.openScan) {
+  padding-top: 12px;
+}
+#intake.openScan .scanBar {
+  flex-direction: row;
+  align-items: center;
+}
+@media (max-width: 800px) {
+  #intake.openScan h2 {
+    font-size: 1.1rem;
+  }
+  #scanClose {
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .scanPaper img {
+    max-height: 33vh;
+  }
+}

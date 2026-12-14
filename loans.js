@@ -162,12 +162,14 @@
     refresh();
   }
 
-  function render(view) {
+  function render(view, scan = false) {
     const root = document.getElementById('loanView');
     root.innerHTML = `<h2>${view === 'applications' ? 'Loan applications' : 'Loan repayments'}</h2>
       <p><small>15 March 2026 · Fictional figures and office workflow. Actions only affect this demo session.</small></p>`;
-    if (view === 'applications') applications(root);
-    else repayments(root);
+    if (view === 'applications') {
+      applications(root);
+      intake.mount(root, scan);
+    } else repayments(root);
   }
 
   window.loans = {
@@ -175,6 +177,7 @@
     summary,
     ledger,
     reset() {
+      intake.reset();
       actions.clear();
       sessionStorage.removeItem(key);
     },
