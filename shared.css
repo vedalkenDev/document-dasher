@@ -4,20 +4,20 @@
   font-weight: 200 800;
 }
 @font-face {
-  font-family: Source;
-  src: url(assets/serif.woff2);
-  font-weight: 200 900;
+  font-family: Instrument;
+  src: url(assets/italic.woff2);
+  font-style: italic;
 }
 :root {
-  --ink: #192e29;
-  --green: #164b40;
-  --line: #d4dad1;
-  --soft: #e9f0e9;
-  --paper: #f9f8f3;
-  --muted: #536860;
+  --ink: #15203c;
+  --blue: #294de4;
+  --line: #d5d6ce;
+  --soft: #e9edff;
+  --paper: #faf8f0;
+  --muted: #505b74;
   --rust: #9b4220;
-  --serif: Source, Georgia, serif;
-  --blue: var(--green);
+
+  --gold: #ffb341;
   color: var(--ink);
   background: var(--paper);
   font-family: Manrope, Arial, sans-serif;
@@ -27,7 +27,7 @@
   box-sizing: border-box;
 }
 a {
-  color: var(--green);
+  color: var(--blue);
   font-weight: 750;
   text-underline-offset: 4px;
 }
@@ -47,8 +47,8 @@ select {
   font: inherit;
   color: inherit;
   background: transparent;
-  border: 1px solid #bdc8bf;
-  border-radius: 5px;
+  border: 1px solid #d5d6ce;
+  border-radius: 2em;
   padding: 0.62em 1em;
 }
 button,
@@ -57,7 +57,7 @@ select {
 }
 button:enabled:hover,
 a:hover {
-  color: var(--green);
+  color: var(--blue);
   background: var(--soft);
 }
 button:disabled {
@@ -93,27 +93,29 @@ body {
 h1,
 h2,
 h3 {
-  font: 520 2em/1.09 var(--serif);
+  font:
+    800 2em/1.09 Manrope,
+    sans-serif;
   letter-spacing: -0.043em;
   text-wrap: balance;
 }
 .primary,
 button[aria-pressed='true'] {
-  background: var(--green);
+  background: var(--blue);
   color: white;
-  border-color: var(--green);
+  border-color: var(--blue);
 }
 .primary {
   display: inline-block;
   text-decoration: none;
   font-weight: 700;
-  border-radius: 5px;
+  border-radius: 2em;
   padding: 0.82em 1.25em;
 }
 .primary:hover,
 .primary:enabled:hover,
 button[aria-pressed='true']:enabled:hover {
-  background: #0d382f;
+  background: #152eac;
   color: white;
 }
 dialog {
@@ -125,5 +127,5 @@ dialog {
   max-height: 90svh;
 }
 dialog::backdrop {
-  background: #0b201c70;
+  background: #15203c70;
 }

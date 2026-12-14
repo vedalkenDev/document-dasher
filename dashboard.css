@@ -52,6 +52,7 @@ h2 {
 }
 h3 {
   margin: 12px 0;
+  gap: 8px;
   font-size: 20px;
 }
 #changes {
@@ -62,7 +63,7 @@ h3 {
 }
 #ask {
   padding: 20px 24px;
-  background: var(--green);
+  background: var(--blue);
   color: white;
   border-radius: 6px;
   margin-bottom: 24px;
@@ -75,7 +76,9 @@ h3 {
   gap: 24px;
 }
 #questionForm label {
-  font: 500 23px var(--serif);
+  font:
+    800 22px Manrope,
+    sans-serif;
   letter-spacing: -0.025em;
 }
 .inputrow {
@@ -138,20 +141,16 @@ summary {
 }
 #areas {
   flex-wrap: wrap;
-  gap: 4px;
-  border-bottom: 1px solid var(--line);
+  gap: 7px;
 }
 #areas button {
-  padding: 10px 16px;
-  border: 0;
-  border-radius: 0;
-  border-bottom: 3px solid transparent;
+  padding: 8px 17px;
+  background: #fffefa;
 }
 #areas button[aria-pressed='true'] {
-  background: transparent;
-  color: var(--green);
-  border-color: var(--green);
-  font-weight: 800;
+  color: white;
+  background: var(--blue);
+  border-color: var(--blue);
 }
 #metrics,
 .layout {
@@ -160,42 +159,57 @@ summary {
 }
 #metrics {
   grid-template-columns: repeat(4, 1fr);
-  margin: 16px 0 30px;
+  gap: 16px;
+  margin: 16px 0 24px;
 }
 #metrics button {
-  display: flex;
-  align-items: center;
-  gap: 15px;
   text-align: left;
-  padding: 8px 0 8px 22px;
-  border: none;
-  border-left: 1px solid var(--line);
-  border-radius: 0;
-  color: var(--muted);
-  background: transparent;
-}
-#metrics button:first-child {
-  padding-left: 0;
-  border: none;
+  padding: 15px 20px;
+  background: #fffefa;
+  border-radius: 16px;
+  border: 1px solid var(--line);
 }
 #metrics button:is([aria-pressed='true'], :hover) {
-  color: var(--green);
-  text-decoration: underline;
-  text-underline-offset: 5px;
+  border-color: var(--blue);
+  color: var(--blue);
+  box-shadow: inset 0 0 0 1px var(--blue);
 }
 #metrics b {
-  font: 520 36px/1 var(--serif);
+  font:
+    800 35px/1.15 Manrope,
+    sans-serif;
+  display: block;
+  margin-top: 6px;
   letter-spacing: -0.05em;
-  order: -1;
   color: var(--ink);
+}
+#metrics span:before {
+  content: '';
+  display: inline-block;
+  border-radius: 100%;
+  width: 8px;
+  height: 8px;
+  background: var(--blue);
+  margin-right: 8px;
+}
+#metrics [data-filter='payment'] span:before {
+  background: #d04a24;
+}
+#metrics [data-filter='document'] span:before {
+  background: #eda619;
+}
+#metrics [data-filter='renewal'] span:before {
+  background: #8051c9;
 }
 .layout {
   grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 4%;
+  gap: 20px;
 }
 .panel {
-  border-top: 2px solid var(--green);
-  padding-top: 17px;
+  border: 1px solid var(--line);
+  background: #fffefa;
+  border-radius: 16px;
+  padding: 20px;
   min-width: 0;
 }
 .filters {
@@ -290,17 +304,17 @@ p {
   margin: 10px 0 16px;
 }
 .track {
-  background: #e2e5dd;
+  background: #e7e9f0;
   height: 9px;
   overflow: hidden;
   margin: 15px 0;
 }
 .track div {
-  background: #99baa8;
+  background: #9cafff;
   height: 100%;
 }
 .track div div {
-  background: var(--green);
+  background: var(--blue);
 }
 dl div {
   padding: 6px 0;
@@ -322,6 +336,7 @@ dialog {
 dialog h2 {
   font-size: 30px;
   margin: 12px 0;
+  gap: 8px;
 }
 #close {
   font-size: 23px;
@@ -393,11 +408,11 @@ dialog h2 {
   #metrics {
     grid-template-columns: 1fr 1fr;
     margin: 12px 0;
+    gap: 8px;
   }
   #metrics button {
     font-size: 12px;
-    padding: 10px 0;
-    border: 0;
+    padding: 10px;
   }
   #metrics b {
     font-size: 26px;
@@ -468,8 +483,8 @@ nav.controls {
 .decision {
   padding: 22px 26px;
   margin: 15px 0 24px;
-  background: #f7eedb;
-  border-left: 4px solid #ab631e;
+  background: #fff1d6;
+  border-left: 4px solid var(--gold);
 }
 .decision p:last-child {
   margin-bottom: 0;
@@ -627,10 +642,11 @@ tfoot {
   justify-content: space-between;
   gap: 18px;
   align-items: center;
-  background: #e6efe7;
+  background: var(--soft);
   padding: 20px 24px;
   margin-bottom: 16px;
-  border-left: 4px solid var(--green);
+  border: 1px solid #cbd3fa;
+  border-radius: 16px;
 }
 .inbox p {
   margin: 5px 0 0;
@@ -671,5 +687,68 @@ tfoot {
   .inbox button {
     padding: 10px;
     font-size: 13px;
+  }
+}
+
+.inbox {
+  background: var(--soft) url(assets/folder.svg) no-repeat 18px center / 100px auto;
+  padding-left: 132px;
+}
+#findToggle {
+  background: #fffefa;
+}
+#ask,
+.task,
+.decision {
+  border-radius: 16px;
+}
+.records input,
+.records select {
+  border-radius: 8px;
+}
+#nextCase {
+  background: #fff3d6;
+  border-color: #eddaa9;
+}
+#nextCase button {
+  width: auto;
+}
+#board .panel {
+  border-top: 4px solid var(--gold);
+}
+@media (max-width: 1050px) {
+  .inbox {
+    background-image: none;
+    padding-left: 18px;
+  }
+  .panel {
+    padding: 15px;
+  }
+}
+@media (max-width: 740px) {
+  #areas button {
+    padding: 7px 9px;
+  }
+  #areas {
+    gap: 4px;
+  }
+  .panel {
+    padding: 12px;
+  }
+  .inbox {
+    padding: 14px;
+  }
+  #metrics button {
+    padding: 11px 9px;
+  }
+  #metrics span:before {
+    margin-right: 5px;
+  }
+}
+@media print {
+  #board .panel {
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
   }
 }
