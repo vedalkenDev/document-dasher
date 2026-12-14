@@ -535,77 +535,6 @@ h3 em {
     font-size: 0.8em;
   }
 }
-#workflow h2 {
-  font-size: 3.05em;
-}
-.routes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4%;
-  align-items: stretch;
-}
-.routes > div {
-  padding: 1.4em 1.6em;
-  border-radius: 0.75em;
-}
-.manual {
-  background: #fffefa;
-  border: 1px solid var(--line);
-}
-.dasher {
-  background: var(--soft);
-  color: var(--green);
-}
-.routes h3 {
-  font-size: 1.55em;
-  margin: 0 0 0.6em;
-  letter-spacing: -0.045em;
-}
-.routes ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  counter-reset: steps;
-}
-.routes li {
-  position: relative;
-  counter-increment: steps;
-  padding: 0.72em 0 0.72em 2.25em;
-  border-top: 1px solid var(--line);
-  line-height: 1.4;
-}
-.routes li:before {
-  content: counter(steps, decimal-leading-zero);
-  position: absolute;
-  left: 0;
-  top: 1em;
-  font-size: 0.78em;
-  font-weight: 800;
-  color: var(--muted);
-}
-.routes p {
-  border-top: 1px solid #bdcfc2;
-  margin: 0;
-  padding-top: 0.78em;
-  font-size: 1em;
-  font-weight: 800;
-  color: var(--green);
-  line-height: 1.4;
-}
-.compareEnd {
-  display: flex;
-  justify-content: space-between;
-  gap: 1em;
-  align-items: center;
-  margin-top: 1.3em;
-}
-.compareEnd span {
-  font-size: 0.95em;
-}
-.compareEnd .primary {
-  margin: 0;
-  flex-shrink: 0;
-}
 .outcome {
   margin: 1em 0;
 }
@@ -621,32 +550,234 @@ h3 em {
   margin: 0;
   color: var(--green);
 }
-@media (max-width: 950px) {
-  #workflow h2 {
-    font-size: 5vw;
-  }
-  .routes > div {
-    padding: 1em;
-  }
-  .routes {
-    gap: 1em;
-  }
+.officeScene {
+  padding-block: 1em;
+}
+.officeScene .label {
+  margin-bottom: 0.6em;
+}
+.officeScene h2 {
+  font-size: 2.8em;
+  margin-bottom: 0.42em;
+}
+.office {
+  --accent: #107c41;
+  color: #242424;
+  background: white;
+  border: 1px solid #c8cfcc;
+  border-radius: 0.55em;
+  overflow: hidden;
+  font: 1.1em/1.35 "Segoe UI", Arial, sans-serif;
+  box-shadow: 0 0.3em 1em #192e290d;
+}
+.appBar,
+.formula,
+.sheetTabs,
+.callList,
+.sender,
+.officeAction {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.appBar {
+  background: var(--accent);
+  color: white;
+  padding: 0.48em 1em;
+}
+.appBar b {
+  padding-right: 1em;
+  border-right: 1px solid #ffffff70;
+}
+.outlook {
+  --accent: #0067b8;
+}
+.mailLayout {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+}
+.mailList {
+  border-right: 1px solid #ddd;
+}
+.mailList > * {
+  display: block;
+  padding: 0.7em 1em;
+  border-bottom: 1px solid #ddd;
+}
+.mailList div {
+  font-size: 0.91em;
+}
+.mailList b {
+  display: block;
+  margin-bottom: 0.2em;
+}
+.selectedMail {
+  background: #e3f1ff;
+  color: #004578;
+  box-shadow: inset 0.23em 0 var(--accent);
+}
+.readingPane {
+  padding: 1.1em 1.5em;
+}
+.readingPane > strong {
+  font-size: 1.26em;
+}
+.sender,
+.officeAction {
+  justify-content: space-between;
+}
+.sender {
+  margin-top: 1em;
+}
+.sender time,
+.recipient {
+  color: #555;
+  font-size: 0.88em;
+}
+.attachment {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  width: fit-content;
+  margin: 1em 0;
+  border: 1px solid #ccc;
+  padding: 0.55em 0.85em;
+  border-radius: 0.25em;
+}
+.attachment b {
+  font-size: 0.72em;
+  color: white;
+  background: #b42318;
+  padding: 0.4em;
+  border-radius: 0.15em;
+}
+.formula,
+.sheetTabs {
+  padding: 0.4em 1em;
+  background: #f5f5f5;
+  font-size: 0.87em;
+}
+.formula b {
+  background: white;
+  padding: 0 1.4em;
+  border: 1px solid #ccc;
+}
+.formula i {
+  font-family: Georgia, serif;
+  color: #555;
+}
+.workbook table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.workbook :is(th, td) {
+  padding: 0.28em 0.85em;
+  border: 1px solid #d6d6d6;
+}
+.workbook th {
+  background: #f3f3f3;
+  font-weight: 400;
+  text-align: center;
+  color: #555;
+}
+.workbook thead tr:last-child th:not(:first-child) {
+  text-align: left;
+  background: #e7f3eb;
+  font-weight: bold;
+  color: #184d34;
+}
+.workbook .axis,
+.studentRow th {
+  background: #c6e6d1;
+  color: #105832;
+}
+.studentRow {
+  font-weight: bold;
+  background: #f1faf4;
+}
+.studentRow td:last-child {
+  position: relative;
+  width: 30%;
+  color: #87510a;
+  background: #fff3d3;
+  outline: 3px solid var(--accent);
+  outline-offset: -2px;
+}
+.studentRow td:last-child::after {
+  content: '';
+  position: absolute;
+  bottom: -0.15em;
+  right: 0;
+  width: 0.34em;
+  height: 0.34em;
+  background: var(--accent);
+}
+#updated .studentRow td:last-child {
+  background: #d4f2df;
+  color: #11552d;
+}
+.sheetTabs b {
+  color: var(--accent);
+  border-bottom: 3px solid;
+}
+.callList {
+  padding: 0.55em 1em;
+  border-top: 0.35em solid var(--paper);
+}
+.callList strong {
+  color: var(--rust);
+  margin-left: auto;
+}
+.officeAction {
+  margin-top: 1em;
+}
+.officeAction .primary {
+  margin: 0;
+  flex-shrink: 0;
 }
 @media (max-width: 700px) {
-  #workflow h2 {
-    font-size: 9.4vw;
+  .officeScene h2 {
+    font-size: 9vw;
   }
-  .routes {
-    grid-template-columns: 1fr;
+  .office {
+    font-size: 1em;
   }
-  .compareEnd {
+  .mailLayout {
+    display: block;
+  }
+  .mailList > div {
+    display: none;
+  }
+  .mailList strong {
+    padding: 0.45em 1em;
+    background: #e3f1ff;
+    color: #004578;
+  }
+  .readingPane {
+    padding: 1em;
+  }
+  .workbook table {
+    font-size: clamp(13px, 3.65vw, 16px);
+  }
+  .workbook :is(th, td) {
+    padding: 0.58em 0.35em;
+  }
+  .workbook td:nth-child(2) {
+    white-space: nowrap;
+  }
+  .callList {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.3em;
+  }
+  .callList span {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .officeAction {
     align-items: start;
     flex-direction: column;
-  }
-  .routes li {
-    padding-block: 0.55em;
-  }
-  .routes li:before {
-    top: 0.8em;
+    gap: 0.65em;
   }
 }

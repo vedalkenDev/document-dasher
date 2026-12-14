@@ -5,6 +5,28 @@ const label = (index) => slides[index].getAttribute('aria-label');
 const number = (index) => String(index + 1).padStart(2, '0');
 const choice = (text, tag, action) =>
   `<button class="choice" ${action}>${text}<small>${tag}</small></button>`;
+const neighbours = register.filter(({ id }) => ['CH-005', 'CH-006', 'CH-007', 'CH-008'].includes(id));
+for (const sheet of document.querySelectorAll('.workbook')) {
+  const results = sheet.closest('#updated') ? 'Received' : 'Outstanding';
+  sheet.innerHTML = `
+    <div class="appBar"><b>Excel</b> Bursary register.xlsx</div>
+    <div class="formula"><b>C8</b><i>fx</i>${results}</div>
+    <table aria-label="Chatsworth bursary register">
+      <thead>
+        <tr><th></th><th>A</th><th>B</th><th class="axis">C</th></tr>
+        <tr><th>1</th><th>Student ID</th><th>Name</th><th>Results</th></tr>
+      </thead>
+      <tbody>${neighbours.map(({ id, name }) => {
+        const selected = id === 'CH-007';
+        return `<tr class="${selected ? 'studentRow' : ''}">
+          <th>${Number(id.slice(3)) + 1}</th><td>${id}</td><td>${name}</td>
+          <td>${selected ? results : 'Received'}</td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>
+    <div class="sheetTabs"><b>Chatsworth</b> Umlazi　 Phoenix</div>
+    <div class="callList"><b>Call list.xlsx</b><span>CH-007 · Busisiwe Sithole</span><strong>Call due</strong></div>`;
+}
 const areas = [
   {
     name: 'Umlazi',
@@ -278,7 +300,7 @@ document.addEventListener('click', (e) => {
     const [id, task, note] = all.files.find((f) => f[0] === d.file);
     openPanel(
       id + ' · ' + task,
-      `<p>${note}</p>${id === 'UM-014' ? '<button class="primary" data-go="3">Check the amounts</button>' : ''}`,
+      `<p>${note}</p>${id === 'UM-014' ? '<button class="primary" data-go="5">Check the amounts</button>' : ''}`,
     );
   }
 });
@@ -308,5 +330,5 @@ if (location.hash === '#dashboard') {
       areas.findIndex((a) => a.name === selected),
     ),
   );
-  go(2);
+  go(slides.indexOf($('#slide1')));
 }

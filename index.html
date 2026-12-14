@@ -16,7 +16,7 @@
       data-width="1920"
       data-height="1080"
       data-start="0"
-      data-duration="72"
+      data-duration="88"
     >
       <header>
         <b class="brand"><img src="assets/mark.svg" alt="" />Document Dasher</b>
@@ -40,7 +40,7 @@
                 to call.
               </p>
               <div class="actions">
-                <button class="primary" data-go="1">Compare the steps</button
+                <button class="primary" data-go="1">Open Outlook</button
                 ><a class="launch" href="dashboard.html">Open dashboard</a>
               </div>
             </div>
@@ -52,44 +52,83 @@
         </article>
       </section>
       <section
-        class="clip"
+        class="clip officeScene"
         id="workflow"
         data-start="8"
         data-duration="8"
         data-track-index="0"
-        aria-label="Before and after"
+        aria-label="Outlook"
       >
         <article>
-          <div class="label">Busisiwe Sithole · CH-007 · Chatsworth</div>
-          <h2>Her results are in. <em>What happens next?</em></h2>
-          <div class="routes">
-            <div class="manual">
-              <h3>Before</h3>
-              <ol>
-                <li>Find the email in Outlook and check Busisiwe’s student number.</li>
-                <li>Save the attachment in her folder and update her row in Excel.</li>
-                <li>Remove her from the call list and recount missing documents for the board.</li>
-              </ol>
-            </div>
-            <div class="dasher">
-              <h3>With Document Dasher</h3>
-              <ol>
-                <li>Open the attachment alongside the student record it matches.</li>
-                <li>Check the name and number, then select <b>Verify and file</b>.</li>
-              </ol>
-              <p>The register, call list and board totals update together.</p>
+          <div class="label">Chatsworth · 15 March 2026</div>
+          <h2>Busisiwe’s results <em>have arrived.</em></h2>
+          <div class="office outlook">
+            <div class="appBar"><b>Outlook</b> Bursary Office</div>
+            <div class="mailLayout">
+              <div class="mailList">
+                <strong>Inbox</strong>
+                <div class="selectedMail"><b>College Records</b>CH-007 - Results statement</div>
+                <div><b>Itumeleng Selepe</b>Proof of registration</div>
+                <div><b>Finance</b>March payments</div>
+              </div>
+              <div class="readingPane">
+                <strong>CH-007 - Results statement</strong>
+                <div class="sender"><b>College Records</b><time>09:00</time></div>
+                <div class="recipient">To: Bursary Office</div>
+                <div class="attachment">
+                  <b>TXT</b>
+                  <div>CH-007.txt<div class="recipient">Busisiwe Sithole · Marula Bay College · 2026</div></div>
+                </div>
+                Please find the requested document attached.
+              </div>
             </div>
           </div>
-          <div class="compareEnd">
-            <span>Busisiwe has already sent her results. No need to phone her.</span
-            ><button class="primary" data-go="2">View the register</button>
+          <div class="officeAction">
+            <span>Save the results in Busisiwe Sithole’s folder, CH-007.</span>
+            <button class="primary" data-go="2">Save attachment</button>
+          </div>
+        </article>
+      </section>
+      <section
+        class="clip officeScene"
+        id="excel"
+        data-start="16"
+        data-duration="8"
+        data-track-index="0"
+        aria-label="Excel"
+      >
+        <article>
+          <div class="label">Chatsworth · CH-007.txt saved</div>
+          <h2>Excel still says <em>outstanding.</em></h2>
+          <div class="office workbook"></div>
+          <div class="officeAction">
+            <span>Update Busisiwe’s results in cell C8.</span>
+            <button class="primary" data-go="3">Mark received</button>
+          </div>
+        </article>
+      </section>
+      <section
+        class="clip officeScene"
+        id="updated"
+        data-start="24"
+        data-duration="8"
+        data-track-index="0"
+        aria-label="Call list"
+      >
+        <article>
+          <div class="label">Chatsworth · CH-007 · Results received</div>
+          <h2>She’s still on <em>the call list.</em></h2>
+          <div class="office workbook"></div>
+          <div class="officeAction">
+            <span>Someone still has to take her off the list. How does Document Dasher handle it?</span>
+            <button class="primary" data-go="4">View the register</button>
           </div>
         </article>
       </section>
       <section
         class="clip"
         id="slide1"
-        data-start="16"
+        data-start="32"
         data-duration="8"
         data-track-index="0"
         aria-label="Dashboard"
@@ -114,7 +153,7 @@
       <section
         class="clip"
         id="slide2"
-        data-start="24"
+        data-start="40"
         data-duration="8"
         data-track-index="0"
         aria-label="Sources"
@@ -135,7 +174,7 @@
       <section
         class="clip"
         id="slide3"
-        data-start="32"
+        data-start="48"
         data-duration="8"
         data-track-index="0"
         aria-label="Correction"
@@ -164,7 +203,7 @@
       <section
         class="clip"
         id="slide4"
-        data-start="40"
+        data-start="56"
         data-duration="8"
         data-track-index="0"
         aria-label="Questions"
@@ -184,7 +223,7 @@
       <section
         class="clip"
         id="slide5"
-        data-start="48"
+        data-start="64"
         data-duration="8"
         data-track-index="0"
         aria-label="Time and errors"
@@ -213,7 +252,7 @@
       <section
         class="clip"
         id="slide6"
-        data-start="56"
+        data-start="72"
         data-duration="8"
         data-track-index="0"
         aria-label="Board and privacy"
@@ -252,7 +291,7 @@
       <section
         class="clip"
         id="slide7"
-        data-start="64"
+        data-start="80"
         data-duration="8"
         data-track-index="0"
         aria-label="Filing"
@@ -286,7 +325,7 @@
               </dl>
 
               <p>Check the new totals in the Excel download or the Word report.</p>
-              <button data-go="2">Back to the register</button>
+              <button data-go="4">Back to the register</button>
             </div>
           </div>
         </article>
