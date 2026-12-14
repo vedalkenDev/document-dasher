@@ -158,7 +158,10 @@ if (document.fullscreenEnabled) {
       if (document.fullscreenElement) await document.exitFullscreen();
       else await document.documentElement.requestFullscreen();
     } catch {
-      openPanel('Full screen unavailable', '<p>Open the presentation in its own tab or use your browser’s full-screen command.</p>');
+      openPanel(
+        'Full screen unavailable',
+        '<p>Open the presentation in its own tab or use your browser’s full-screen command.</p>',
+      );
     }
   }
   button.onclick = toggleFullscreen;
@@ -171,8 +174,17 @@ if (document.fullscreenEnabled) {
 const deck = $('#root');
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="dashboard.html"]');
-  if (!link || !document.fullscreenElement || event.defaultPrevented || event.button !== 0 ||
-      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (
+    !link ||
+    !document.fullscreenElement ||
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey ||
+    event.altKey
+  )
+    return;
   event.preventDefault();
 
   const frame = document.createElement('iframe');
@@ -187,7 +199,11 @@ document.addEventListener('click', (event) => {
   frame.focus();
 
   function handleDashboard(message) {
-    if (message.source !== frame.contentWindow || (location.protocol !== 'file:' && message.origin !== location.origin)) return;
+    if (
+      message.source !== frame.contentWindow ||
+      (location.protocol !== 'file:' && message.origin !== location.origin)
+    )
+      return;
     if (message.data === 'dasher:fullscreen') $('#fullscreen').click();
     if (message.data !== 'dasher:back') return;
     window.removeEventListener('message', handleDashboard);
@@ -219,10 +235,10 @@ function displaySlide(index) {
     s.classList.toggle('active', i === index);
     $('#steps').children[i].toggleAttribute('aria-current', i === index);
   });
-  $('#counter').textContent = number(index) + ' / 08　' + label(index);
+  $('#counter').textContent = number(index) + ' / ' + number(slides.length - 1) + '　' + label(index);
   $('#prev').disabled = index === 0;
-  $('#next').textContent = index === 7 ? '↺' : '→';
-  $('#next').setAttribute('aria-label', index === 7 ? 'Restart' : 'Next slide');
+  $('#next').textContent = index === slides.length - 1 ? '↺' : '→';
+  $('#next').setAttribute('aria-label', index === slides.length - 1 ? 'Restart' : 'Next slide');
 }
 const tl = gsap.timeline({ paused: true });
 slides.forEach((slide, i) =>
@@ -233,8 +249,8 @@ slides.forEach((slide, i) =>
     i * 8,
   ),
 );
-tl.to({}, { duration: 0.01 }, 63.99);
-tl.eventCallback('onUpdate', () => displaySlide(Math.min(7, Math.floor(tl.time() / 8))));
+tl.to({}, { duration: 0.01 }, slides.length * 8 - 0.01);
+tl.eventCallback('onUpdate', () => displaySlide(Math.min(slides.length - 1, Math.floor(tl.time() / 8))));
 window.__timelines = window.__timelines || {};
 window.__timelines.main = tl;
 function go(index) {
@@ -262,7 +278,7 @@ document.addEventListener('click', (e) => {
     const [id, task, note] = all.files.find((f) => f[0] === d.file);
     openPanel(
       id + ' · ' + task,
-      `<p>${note}</p>${id === 'UM-014' ? '<button class="primary" data-go="2">Check the amounts</button>' : ''}`,
+      `<p>${note}</p>${id === 'UM-014' ? '<button class="primary" data-go="3">Check the amounts</button>' : ''}`,
     );
   }
 });
@@ -279,7 +295,7 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') go(current + 1);
   if (e.key === 'ArrowLeft') go(current - 1);
   if (e.key === 'Home') go(0);
-  if (e.key === 'End') go(7);
+  if (e.key === 'End') go(slides.length - 1);
 });
 displaySlide(0);
 tl.seek(0.4);
@@ -292,5 +308,5 @@ if (location.hash === '#dashboard') {
       areas.findIndex((a) => a.name === selected),
     ),
   );
-  go(1);
+  go(2);
 }

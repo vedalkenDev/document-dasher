@@ -16,7 +16,7 @@
       data-width="1920"
       data-height="1080"
       data-start="0"
-      data-duration="64"
+      data-duration="72"
     >
       <header>
         <b class="brand"><img src="assets/mark.svg" alt="" />Document Dasher</b>
@@ -40,7 +40,7 @@
                 to call.
               </p>
               <div class="actions">
-                <button class="primary" data-go="1">View the register</button
+                <button class="primary" data-go="1">Compare the steps</button
                 ><a class="launch" href="dashboard.html">Open dashboard</a>
               </div>
             </div>
@@ -53,8 +53,43 @@
       </section>
       <section
         class="clip"
-        id="slide1"
+        id="workflow"
         data-start="8"
+        data-duration="8"
+        data-track-index="0"
+        aria-label="Before and after"
+      >
+        <article>
+          <div class="label">Busisiwe Sithole · CH-007 · Chatsworth</div>
+          <h2>Her results are in. <em>What happens next?</em></h2>
+          <div class="routes">
+            <div class="manual">
+              <h3>Before</h3>
+              <ol>
+                <li>Find the email in Outlook and check Busisiwe’s student number.</li>
+                <li>Save the attachment in her folder and update her row in Excel.</li>
+                <li>Remove her from the call list and recount missing documents for the board.</li>
+              </ol>
+            </div>
+            <div class="dasher">
+              <h3>With Document Dasher</h3>
+              <ol>
+                <li>Open the attachment alongside the student record it matches.</li>
+                <li>Check the name and number, then select <b>Verify and file</b>.</li>
+              </ol>
+              <p>The register, call list and board totals update together.</p>
+            </div>
+          </div>
+          <div class="compareEnd">
+            <span>Busisiwe has already sent her results. No need to phone her.</span
+            ><button class="primary" data-go="2">View the register</button>
+          </div>
+        </article>
+      </section>
+      <section
+        class="clip"
+        id="slide1"
+        data-start="16"
         data-duration="8"
         data-track-index="0"
         aria-label="Dashboard"
@@ -79,7 +114,7 @@
       <section
         class="clip"
         id="slide2"
-        data-start="16"
+        data-start="24"
         data-duration="8"
         data-track-index="0"
         aria-label="Sources"
@@ -100,7 +135,7 @@
       <section
         class="clip"
         id="slide3"
-        data-start="24"
+        data-start="32"
         data-duration="8"
         data-track-index="0"
         aria-label="Correction"
@@ -129,7 +164,7 @@
       <section
         class="clip"
         id="slide4"
-        data-start="32"
+        data-start="40"
         data-duration="8"
         data-track-index="0"
         aria-label="Questions"
@@ -149,7 +184,7 @@
       <section
         class="clip"
         id="slide5"
-        data-start="40"
+        data-start="48"
         data-duration="8"
         data-track-index="0"
         aria-label="Time and errors"
@@ -178,7 +213,7 @@
       <section
         class="clip"
         id="slide6"
-        data-start="48"
+        data-start="56"
         data-duration="8"
         data-track-index="0"
         aria-label="Board and privacy"
@@ -217,7 +252,7 @@
       <section
         class="clip"
         id="slide7"
-        data-start="56"
+        data-start="64"
         data-duration="8"
         data-track-index="0"
         aria-label="Filing"
@@ -235,9 +270,23 @@
             </div>
             <div class="paper">
               <h3>After filing</h3>
-              <p>Only one document is still missing. Busisiwe’s name comes off the follow-up list.</p>
-              <p>Download the updated list for Excel or save the board report in Word.</p>
-              <button data-go="1">Back to the register</button>
+              <dl class="outcome">
+                <div>
+                  <dt>Busisiwe’s results</dt>
+                  <dd>Filed</dd>
+                </div>
+                <div>
+                  <dt>Files to follow up</dt>
+                  <dd>6 to 5</dd>
+                </div>
+                <div>
+                  <dt>Missing documents</dt>
+                  <dd>2 to 1</dd>
+                </div>
+              </dl>
+
+              <p>Check the new totals in the Excel download or the Word report.</p>
+              <button data-go="2">Back to the register</button>
             </div>
           </div>
         </article>

@@ -535,3 +535,118 @@ h3 em {
     font-size: 0.8em;
   }
 }
+#workflow h2 {
+  font-size: 3.05em;
+}
+.routes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4%;
+  align-items: stretch;
+}
+.routes > div {
+  padding: 1.4em 1.6em;
+  border-radius: 0.75em;
+}
+.manual {
+  background: #fffefa;
+  border: 1px solid var(--line);
+}
+.dasher {
+  background: var(--soft);
+  color: var(--green);
+}
+.routes h3 {
+  font-size: 1.55em;
+  margin: 0 0 0.6em;
+  letter-spacing: -0.045em;
+}
+.routes ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: steps;
+}
+.routes li {
+  position: relative;
+  counter-increment: steps;
+  padding: 0.72em 0 0.72em 2.25em;
+  border-top: 1px solid var(--line);
+  line-height: 1.4;
+}
+.routes li:before {
+  content: counter(steps, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 1em;
+  font-size: 0.78em;
+  font-weight: 800;
+  color: var(--muted);
+}
+.routes p {
+  border-top: 1px solid #bdcfc2;
+  margin: 0;
+  padding-top: 0.78em;
+  font-size: 1em;
+  font-weight: 800;
+  color: var(--green);
+  line-height: 1.4;
+}
+.compareEnd {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  align-items: center;
+  margin-top: 1.3em;
+}
+.compareEnd span {
+  font-size: 0.95em;
+}
+.compareEnd .primary {
+  margin: 0;
+  flex-shrink: 0;
+}
+.outcome {
+  margin: 1em 0;
+}
+.outcome div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.55em 0;
+  border-bottom: 1px solid var(--line);
+}
+.outcome dd {
+  font-weight: 800;
+  margin: 0;
+  color: var(--green);
+}
+@media (max-width: 950px) {
+  #workflow h2 {
+    font-size: 5vw;
+  }
+  .routes > div {
+    padding: 1em;
+  }
+  .routes {
+    gap: 1em;
+  }
+}
+@media (max-width: 700px) {
+  #workflow h2 {
+    font-size: 9.4vw;
+  }
+  .routes {
+    grid-template-columns: 1fr;
+  }
+  .compareEnd {
+    align-items: start;
+    flex-direction: column;
+  }
+  .routes li {
+    padding-block: 0.55em;
+  }
+  .routes li:before {
+    top: 0.8em;
+  }
+}
