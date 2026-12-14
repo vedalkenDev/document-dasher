@@ -1,9 +1,4 @@
 :root {
-  --paper: #faf8f0;
-  --ink: #15203c;
-  --blue: #294de4;
-  --line: #d5d6ce;
-  --soft: #e9edff;
   font:
     500 clamp(16px, min(1.32vw, 2.06vh), 24px)/1.5 Manrope,
     sans-serif;
@@ -59,13 +54,7 @@ header small {
   align-items: center;
   gap: 0.55em;
 }
-header small:before {
-  content: '';
-  background: #ffb341;
-  width: 0.65em;
-  height: 0.65em;
-  border-radius: 50%;
-}
+
 button,
 select {
   font: inherit;
@@ -81,8 +70,8 @@ select {
 button:hover:enabled,
 button[aria-pressed='true'] {
   background: var(--soft);
-  color: var(--blue);
-  border-color: var(--blue);
+  color: var(--green);
+  border-color: var(--green);
 }
 button:focus-visible,
 select:focus-visible {
@@ -124,7 +113,7 @@ small {
   text-transform: uppercase;
 }
 .label {
-  color: var(--blue);
+  color: var(--green);
   margin-bottom: 1.1em;
 }
 h1,
@@ -144,7 +133,7 @@ em {
     italic 1.15em/0.9 Instrument,
     serif;
   letter-spacing: -0.025em;
-  color: var(--blue);
+  color: var(--green);
 }
 h2 {
   font-size: 3.6em;
@@ -155,7 +144,7 @@ h3 {
   margin: 0.5em 0;
 }
 p {
-  color: #444e63;
+  color: #3d534b;
   max-width: 45ch;
   margin: 0 0 1.1em;
   font-size: 1.07em;
@@ -164,9 +153,9 @@ p {
 .primary,
 #next,
 .tabs button[aria-pressed='true'] {
-  background: var(--blue);
+  background: var(--green);
   color: white;
-  border-color: var(--blue);
+  border-color: var(--green);
 }
 .primary {
   margin-top: 0.5em;
@@ -178,7 +167,7 @@ p {
 }
 .primary:hover:enabled,
 #next:hover:enabled {
-  background: #152eac;
+  background: var(--hover);
   color: white;
 }
 footer {
@@ -215,7 +204,7 @@ footer div {
 }
 #steps button[aria-current]:before,
 #steps button:hover:before {
-  background: var(--blue);
+  background: var(--green);
 }
 footer > div:last-child {
   min-width: 10em;
@@ -247,7 +236,7 @@ footer > div:last-child button,
 }
 .stats > div,
 .columns > div {
-  border-left: 3px solid #f6a830;
+  border-left: 3px solid var(--gold);
   padding-left: 1em;
 }
 .columns {
@@ -262,12 +251,12 @@ footer > div:last-child button,
 dialog {
   background: #fffefa;
   border: 1px solid var(--line);
-  border-radius: 1em;
+  border-radius: 0.65em;
   padding: 1.5em;
 }
 .proof {
   background: var(--soft);
-  border-color: #ccd5fd;
+  border-color: #cbdacf;
 }
 .row {
   padding-bottom: 0.7em;
@@ -283,7 +272,7 @@ dialog {
   padding: 0.8em 0.3em;
 }
 .case span {
-  color: var(--blue);
+  color: var(--green);
 }
 .choice {
   display: flex;
@@ -295,7 +284,7 @@ dialog {
 }
 .link {
   width: auto;
-  color: var(--blue);
+  color: var(--green);
   border: none;
   text-decoration: underline;
   text-underline-offset: 0.25em;
@@ -322,7 +311,7 @@ dialog {
   max-height: 85svh;
 }
 dialog::backdrop {
-  background: #10204770;
+  background: #0b201c70;
 }
 dialog .row {
   position: sticky;
@@ -438,9 +427,6 @@ li {
   header div {
     gap: 0.3em;
   }
-  header small:before {
-    display: none;
-  }
 }
 section {
   width: 100%;
@@ -473,14 +459,14 @@ header .brand {
   display: inline-block;
 }
 .launchrow .launch {
-  background: var(--blue);
+  background: var(--green);
   color: white;
   border-radius: 2em;
   padding: 0.65em 1.1em;
   text-decoration: none;
 }
 .launchrow .launch:hover {
-  background: #152eac;
+  background: var(--hover);
 }
 #slide4 .launch {
   margin-left: 1em;
@@ -493,7 +479,7 @@ header .brand {
 }
 #slide7 .paper {
   background: var(--soft);
-  border-color: #ccd5fd;
+  border-color: #cbdacf;
 }
 #slide7 button {
   background: #fffefa;
@@ -501,12 +487,7 @@ header .brand {
 #slide5 h3 {
   font-size: 2.2em;
 }
-#slide5 .paper {
-  border-top: 5px solid var(--gold);
-}
-#slide5 .paper + .paper {
-  border-top-color: var(--blue);
-}
+
 #slide6 .columns b {
   font-size: 1.25em;
   letter-spacing: -0.04em;
@@ -530,12 +511,27 @@ header .brand {
     font-size: 1.95em;
   }
 }
-h2 em, h3 em { margin-inline-start:.065em }
-@media(max-width:370px) {
-  header{gap:.4em}
-  header .brand{font-size:.87em}
-  header button{padding:.5em .65em}
-  header small{font-size:.54em}
-  .actions{gap:.6em}
-  .actions .launch{font-size:.8em}
+h2 em,
+h3 em {
+  margin-inline-start: 0.065em;
+}
+@media (max-width: 370px) {
+  header {
+    gap: 0.4em;
+  }
+  header .brand {
+    font-size: 0.87em;
+  }
+  header button {
+    padding: 0.5em 0.65em;
+  }
+  header small {
+    font-size: 0.54em;
+  }
+  .actions {
+    gap: 0.6em;
+  }
+  .actions .launch {
+    font-size: 0.8em;
+  }
 }

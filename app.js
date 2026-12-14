@@ -98,12 +98,12 @@ function showArea(index) {
     .join('');
   $('#queue').textContent = area.name + ' · Open files';
   $('#cases').innerHTML = area.files
-    .map(([id, task]) => `<button class="case" data-file="${id}">${id}<span>${task} ↗</span></button>`)
+    .map(([id, task]) => `<button class="case" data-file="${id}">${id}<span>${task}</span></button>`)
     .join('');
 }
 function showSource(index) {
   $('#sources').innerHTML = sources
-    .map(([name], i) => choice(name, '→', `data-source="${i}" aria-pressed="${index === i}"`))
+    .map(([name], i) => choice(name, '', `data-source="${i}" aria-pressed="${index === i}"`))
     .join('');
   const [name, value, ref, note] = sources[index];
   $('#proof').innerHTML = `<small>${name} · UM-014</small><h3>${value}</h3><p>${note}</p><b>${ref}</b>`;
@@ -116,7 +116,7 @@ function decide(value) {
 function ask(index) {
   $('#prompts').innerHTML = topics
     .slice(0, 5)
-    .map((t, i) => choice(groups[t][0].question, '→', `data-ask="${i}" aria-pressed="${i === index}"`))
+    .map((t, i) => choice(groups[t][0].question, '', `data-ask="${i}" aria-pressed="${i === index}"`))
     .join('');
   const [title, response, ref] = answers[topics[index]];
   $('#answer').innerHTML = `<h3>${title}</h3><p>${response}</p><b>${ref}</b>`;

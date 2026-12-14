@@ -9,15 +9,16 @@
   font-style: italic;
 }
 :root {
-  --ink: #15203c;
-  --blue: #294de4;
-  --line: #d5d6ce;
-  --soft: #e9edff;
-  --paper: #faf8f0;
-  --muted: #505b74;
+  --ink: #192e29;
+  --green: #164b40;
+  --line: #d4dad1;
+  --soft: #e9f0e9;
+  --paper: #f9f8f3;
+  --muted: #536860;
   --rust: #9b4220;
 
-  --gold: #ffb341;
+  --hover: #0d382f;
+  --gold: #f4b75a;
   color: var(--ink);
   background: var(--paper);
   font-family: Manrope, Arial, sans-serif;
@@ -27,7 +28,7 @@
   box-sizing: border-box;
 }
 a {
-  color: var(--blue);
+  color: var(--green);
   font-weight: 750;
   text-underline-offset: 4px;
 }
@@ -47,7 +48,7 @@ select {
   font: inherit;
   color: inherit;
   background: transparent;
-  border: 1px solid #d5d6ce;
+  border: 1px solid #d4dad1;
   border-radius: 2em;
   padding: 0.62em 1em;
 }
@@ -57,7 +58,7 @@ select {
 }
 button:enabled:hover,
 a:hover {
-  color: var(--blue);
+  color: var(--green);
   background: var(--soft);
 }
 button:disabled {
@@ -101,9 +102,9 @@ h3 {
 }
 .primary,
 button[aria-pressed='true'] {
-  background: var(--blue);
+  background: var(--green);
   color: white;
-  border-color: var(--blue);
+  border-color: var(--green);
 }
 .primary {
   display: inline-block;
@@ -115,7 +116,7 @@ button[aria-pressed='true'] {
 .primary:hover,
 .primary:enabled:hover,
 button[aria-pressed='true']:enabled:hover {
-  background: #152eac;
+  background: var(--hover);
   color: white;
 }
 dialog {
@@ -127,5 +128,5 @@ dialog {
   max-height: 90svh;
 }
 dialog::backdrop {
-  background: #15203c70;
+  background: #192e2970;
 }

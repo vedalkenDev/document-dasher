@@ -63,7 +63,7 @@ h3 {
 }
 #ask {
   padding: 20px 24px;
-  background: var(--blue);
+  background: var(--green);
   color: white;
   border-radius: 6px;
   margin-bottom: 24px;
@@ -149,8 +149,8 @@ summary {
 }
 #areas button[aria-pressed='true'] {
   color: white;
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--green);
+  border-color: var(--green);
 }
 #metrics,
 .layout {
@@ -159,20 +159,23 @@ summary {
 }
 #metrics {
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin: 16px 0 24px;
+  margin: 18px 0 24px;
+  gap: 8px;
 }
 #metrics button {
   text-align: left;
-  padding: 15px 20px;
-  background: #fffefa;
-  border-radius: 16px;
-  border: 1px solid var(--line);
+  padding: 10px 16px;
+  border: 0;
+  border-left: 3px solid var(--line);
+  border-radius: 0;
 }
 #metrics button:is([aria-pressed='true'], :hover) {
-  border-color: var(--blue);
-  color: var(--blue);
-  box-shadow: inset 0 0 0 1px var(--blue);
+  background: transparent;
+  color: var(--green);
+  border-left-color: var(--gold);
+}
+#metrics button:enabled:hover {
+  background: var(--soft);
 }
 #metrics b {
   font:
@@ -183,24 +186,6 @@ summary {
   letter-spacing: -0.05em;
   color: var(--ink);
 }
-#metrics span:before {
-  content: '';
-  display: inline-block;
-  border-radius: 100%;
-  width: 8px;
-  height: 8px;
-  background: var(--blue);
-  margin-right: 8px;
-}
-#metrics [data-filter='payment'] span:before {
-  background: #d04a24;
-}
-#metrics [data-filter='document'] span:before {
-  background: #eda619;
-}
-#metrics [data-filter='renewal'] span:before {
-  background: #8051c9;
-}
 .layout {
   grid-template-columns: minmax(0, 1fr) 300px;
   gap: 20px;
@@ -208,7 +193,7 @@ summary {
 .panel {
   border: 1px solid var(--line);
   background: #fffefa;
-  border-radius: 16px;
+  border-radius: 10px;
   padding: 20px;
   min-width: 0;
 }
@@ -249,15 +234,7 @@ sub {
   white-space: nowrap;
   font-weight: 720;
 }
-.badge:before {
-  content: '';
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  background: currentColor;
-  margin-right: 8px;
-  border-radius: 50%;
-}
+
 .payment {
   color: #a43f1e;
 }
@@ -265,7 +242,7 @@ sub {
   color: #805606;
 }
 .renewal {
-  color: #315b88;
+  color: #285746;
 }
 .clear {
   color: #426959;
@@ -304,17 +281,17 @@ p {
   margin: 10px 0 16px;
 }
 .track {
-  background: #e7e9f0;
+  background: #e2e5dd;
   height: 9px;
   overflow: hidden;
   margin: 15px 0;
 }
 .track div {
-  background: #9cafff;
+  background: #99baa8;
   height: 100%;
 }
 .track div div {
-  background: var(--blue);
+  background: var(--green);
 }
 dl div {
   padding: 6px 0;
@@ -645,8 +622,8 @@ tfoot {
   background: var(--soft);
   padding: 20px 24px;
   margin-bottom: 16px;
-  border: 1px solid #cbd3fa;
-  border-radius: 16px;
+  border: none;
+  border-radius: 10px;
 }
 .inbox p {
   margin: 5px 0 0;
@@ -700,21 +677,21 @@ tfoot {
 #ask,
 .task,
 .decision {
-  border-radius: 16px;
+  border-radius: 10px;
 }
 .records input,
 .records select {
   border-radius: 8px;
 }
 #nextCase {
-  background: #fff3d6;
-  border-color: #eddaa9;
+  background: #f5f4e9;
+  border-color: #d4dad1;
 }
 #nextCase button {
   width: auto;
 }
 #board .panel {
-  border-top: 4px solid var(--gold);
+  border-top: 2px solid var(--green);
 }
 @media (max-width: 1050px) {
   .inbox {
@@ -740,9 +717,6 @@ tfoot {
   }
   #metrics button {
     padding: 11px 9px;
-  }
-  #metrics span:before {
-    margin-right: 5px;
   }
 }
 @media print {
